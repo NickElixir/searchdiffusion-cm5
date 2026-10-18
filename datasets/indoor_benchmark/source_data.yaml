@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 7
+names: ['bin', 'chair', 'door', 'fire extinguisher', 'human', 'shelf', 'table']
+
+roboflow:
+  workspace: yuqi-exjhk
+  project: indoor-objects-1epjv-kn9jo
+  version: 7
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/yuqi-exjhk/indoor-objects-1epjv-kn9jo/dataset/7

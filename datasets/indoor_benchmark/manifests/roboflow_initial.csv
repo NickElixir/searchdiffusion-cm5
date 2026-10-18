@@ -1,0 +1,16 @@
+image,source_split,present_target_classes
+IMG_3041_MOV-0094_jpg.rf.01eca12901b2ae716058bee3c889717f.jpg,test,chair;door;fire extinguisher;table
+IMG_3041_MOV-0093_jpg.rf.b7b9dd1ab5dfac5c44395484a229de24.jpg,test,chair;door;fire extinguisher;table
+IMG_6030_MOV-0041_jpg.rf.70fe7964cd24b43e9f12287a1c807585.jpg,test,chair;door;table
+IMG_3043_MOV-0019_jpg.rf.308f8efacb3c63e5d2c9903ba0f4207e.jpg,test,chair;door;table
+IMG_6030_MOV-0002_jpg.rf.2285f45955520ee0d4974f25d3d13862.jpg,test,chair;door;table
+IMG_6035_MOV-0020_jpg.rf.c32dec29ecb4b4f597b6c8e814a8d1e7.jpg,test,chair;fire extinguisher;table
+IMG_6030_MOV-0005_jpg.rf.9f83c2d3777400c8981739004e062e6e.jpg,test,chair;door;table
+IMG_3041_MOV-0090_jpg.rf.d892806e2c21973d241d427f6ef1490a.jpg,test,chair;fire extinguisher;table
+IMG_3041_MOV-0117_jpg.rf.d4752540ec122d3bef5ace4dc8db964e.jpg,test,chair;fire extinguisher;table
+IMG_6037_MOV-0041_jpg.rf.0e753781d52c704f931d49df0ddfcd93.jpg,test,chair;door;table
+IMG_3045_MOV-0091_jpg.rf.686085990894c5d431864737e1fb6258.jpg,test,door;fire extinguisher
+IMG_5998_MOV-0046_jpg.rf.75e05070a0d98ba25a48a422e8f4ee10.jpg,test,door;fire extinguisher
+IMG_5996_MOV-0187_jpg.rf.043a410176af812f9621debc64fbe4ad.jpg,test,door;fire extinguisher
+IMG_3042_MOV-0094_jpg.rf.e66dbbdd45a424ad5aba335ef3c6d1e8.jpg,test,fire extinguisher
+IMG_3041_MOV-0112_jpg.rf.b1ea2131b91a9134e55e4e3698f8e537.jpg,test,chair;fire extinguisher
