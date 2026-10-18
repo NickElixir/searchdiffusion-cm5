@@ -1,0 +1,6 @@
+chair
+door
+fire extinguisher
+table
+laptop
+backpack

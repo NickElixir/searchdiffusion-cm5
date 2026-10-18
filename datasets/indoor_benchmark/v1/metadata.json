@@ -1,0 +1,18 @@
+{
+  "name": "SearchDiffusion Indoor Benchmark v1",
+  "status": "pilot_annotations_pending_qa",
+  "classes": [
+    "chair",
+    "door",
+    "fire extinguisher",
+    "table",
+    "laptop",
+    "backpack"
+  ],
+  "images": 45,
+  "source_splits": {
+    "roboflow": "test",
+    "openimages": "validation"
+  },
+  "annotation_note": "Source annotations were remapped to six classes. Annotations may be incomplete for other target classes. Do not treat these as finalized ground truth."
+}
