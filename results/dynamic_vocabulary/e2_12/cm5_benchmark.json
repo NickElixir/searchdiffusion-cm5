@@ -1,0 +1,107 @@
+{
+  "experiment": "E2.12.7",
+  "timestamp_utc": "2026-11-02T21:05:09.501177+00:00",
+  "model": "results/dynamic_vocabulary/e2_12/yoloe26n_variable_n_v2.onnx",
+  "onnxruntime_version": "1.31.0",
+  "session_initialization_ms": 137.034,
+  "repeats": 3,
+  "before": {
+    "temperature": "temp=48.8'C",
+    "throttled": "throttled=0x0"
+  },
+  "profiles": [
+    {
+      "label": "N=1",
+      "n": 1,
+      "names": [
+        "chair"
+      ],
+      "detections": 3,
+      "prediction_shape": [
+        1,
+        37,
+        8400
+      ],
+      "inference_times_ms": [
+        504.833,
+        508.871,
+        504.857
+      ],
+      "median_inference_ms": 504.857,
+      "repeat_difference": null
+    },
+    {
+      "label": "N=2",
+      "n": 2,
+      "names": [
+        "chair",
+        "laptop"
+      ],
+      "detections": 5,
+      "prediction_shape": [
+        1,
+        38,
+        8400
+      ],
+      "inference_times_ms": [
+        505.072,
+        504.745,
+        504.953
+      ],
+      "median_inference_ms": 504.953,
+      "repeat_difference": null
+    },
+    {
+      "label": "N=7",
+      "n": 7,
+      "names": [
+        "chair",
+        "door",
+        "fire extinguisher",
+        "desk",
+        "dining table",
+        "laptop",
+        "backpack"
+      ],
+      "detections": 9,
+      "prediction_shape": [
+        1,
+        43,
+        8400
+      ],
+      "inference_times_ms": [
+        507.604,
+        505.378,
+        505.127
+      ],
+      "median_inference_ms": 505.378,
+      "repeat_difference": null
+    },
+    {
+      "label": "N=2 again",
+      "n": 2,
+      "names": [
+        "chair",
+        "laptop"
+      ],
+      "detections": 5,
+      "prediction_shape": [
+        1,
+        38,
+        8400
+      ],
+      "inference_times_ms": [
+        505.199,
+        505.095,
+        504.553
+      ],
+      "median_inference_ms": 505.095,
+      "repeat_difference": 0.0
+    }
+  ],
+  "after": {
+    "temperature": "temp=53.8'C",
+    "throttled": "throttled=0x0"
+  },
+  "status": "PASS"
+}

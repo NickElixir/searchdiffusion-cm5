@@ -80,7 +80,7 @@ PASS:
 - Fixed-N Dynamic ONNX v2 on Raspberry Pi CM5
 
 NOT YET VALIDATED:
-- Variable-N ONNX on Raspberry Pi CM5
+- Variable-N ONNX on Raspberry Pi CM5 — validated in E2.12.7
 - Sustained inference performance
 - Simultaneous execution with SLAM
 - ROS 2 integration
@@ -92,3 +92,25 @@ NOT YET VALIDATED:
 2. Preserve reproducible export and parity scripts.
 3. Design a ROS 2 perception package supporting fixed and open vocabulary.
 4. Integrate segmentation output with semantic mapping.
+
+## E2.12.7 — Variable-N ONNX on Raspberry Pi CM5
+
+- Status: PASS
+- One ONNX Runtime InferenceSession for N=1,2,7,2
+- ONNX Runtime version: 1.31.0
+- Session initialization: 137.034 ms
+- Repeated N=2 predictions: maximum absolute difference 0.0
+
+| Profile | Detections | Median inference |
+|---|---:|---:|
+| N=1 | 3 | 504.9 ms |
+| N=2 | 5 | 505.0 ms |
+| N=7 | 9 | 505.4 ms |
+| N=2 again | 5 | 505.1 ms |
+
+- Before: `{'temperature': "temp=48.8'C", 'throttled': 'throttled=0x0'}`
+- After: `{'temperature': "temp=53.8'C", 'throttled': 'throttled=0x0'}`
+- Scope: short CPU-only inference test on one static image
+- Not validated: sustained loads, live CSI, end-to-end latency, ROS 2
+
+Raw measurements: `results/dynamic_vocabulary/e2_12/cm5_benchmark.json`
