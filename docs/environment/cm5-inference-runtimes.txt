@@ -1,0 +1,24 @@
+=== NCNN ENVIRONMENT ===
+Python 3.13.5
+Name: ncnn
+Version: 1.0.20260526
+Summary: ncnn is a high-performance neural network inference framework optimized for the mobile platform
+Home-page: https://github.com/Tencent/ncnn
+Author: nihui
+Author-email: nihuini@tencent.com
+License: BSD-3
+Location: /home/admin/projects/searchdiffusion-cm5/.venv/lib/python3.13/site-packages
+Requires: numpy, opencv-python, portalocker, requests, tqdm
+Required-by: 
+=== YOLOE ENVIRONMENT ===
+Python 3.13.5
+Name: onnxruntime
+Version: 1.31.0
+Summary: ONNX Runtime is a runtime accelerator for Machine Learning models
+Home-page: https://onnxruntime.ai
+Author: Microsoft Corporation
+Author-email: onnxruntime@microsoft.com
+License: MIT License
+Location: /home/admin/projects/searchdiffusion-cm5/.venv-yoloe/lib/python3.13/site-packages
+Requires: flatbuffers, numpy, packaging, protobuf
+Required-by: 
