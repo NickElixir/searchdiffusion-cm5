@@ -1,0 +1,134 @@
+{
+  "original_shape": [
+    683,
+    1024
+  ],
+  "input_shape": [
+    640,
+    640
+  ],
+  "detections": 9,
+  "all_boxes_valid": true,
+  "all_native_masks_nonempty": true,
+  "mean_rescaled_iou": 0.9875526310653046,
+  "min_rescaled_iou": 0.9832264430192402,
+  "records": [
+    {
+      "class": "laptop",
+      "bbox_original_xyxy": [
+        627.5939331054688,
+        360.3003234863281,
+        1023.2501831054688,
+        650.9828491210938
+      ],
+      "valid_box": true,
+      "native_mask_pixels": 60723,
+      "rescaled_mask_pixels": 60677,
+      "rescaled_vs_native_iou": 0.9919272798871132
+    },
+    {
+      "class": "laptop",
+      "bbox_original_xyxy": [
+        331.27099609375,
+        221.69546508789062,
+        818.5711059570312,
+        511.21966552734375
+      ],
+      "valid_box": true,
+      "native_mask_pixels": 83120,
+      "rescaled_mask_pixels": 83079,
+      "rescaled_vs_native_iou": 0.9930327377383379
+    },
+    {
+      "class": "desk",
+      "bbox_original_xyxy": [
+        67.03984069824219,
+        447.51708984375,
+        1008.8298950195312,
+        681.0438232421875
+      ],
+      "valid_box": true,
+      "native_mask_pixels": 104383,
+      "rescaled_mask_pixels": 104515,
+      "rescaled_vs_native_iou": 0.9880847014037593
+    },
+    {
+      "class": "chair",
+      "bbox_original_xyxy": [
+        0.6789306402206421,
+        218.48330688476562,
+        133.9896240234375,
+        362.8115234375
+      ],
+      "valid_box": true,
+      "native_mask_pixels": 10063,
+      "rescaled_mask_pixels": 10037,
+      "rescaled_vs_native_iou": 0.9832264430192402
+    },
+    {
+      "class": "chair",
+      "bbox_original_xyxy": [
+        953.8787231445312,
+        261.8035888671875,
+        1024.0,
+        393.7704162597656
+      ],
+      "valid_box": true,
+      "native_mask_pixels": 4501,
+      "rescaled_mask_pixels": 4502,
+      "rescaled_vs_native_iou": 0.9843508926603483
+    },
+    {
+      "class": "desk",
+      "bbox_original_xyxy": [
+        288.45220947265625,
+        251.54898071289062,
+        531.5715942382812,
+        420.5462646484375
+      ],
+      "valid_box": true,
+      "native_mask_pixels": 24976,
+      "rescaled_mask_pixels": 24952,
+      "rescaled_vs_native_iou": 0.9912259711254686
+    },
+    {
+      "class": "chair",
+      "bbox_original_xyxy": [
+        975.416015625,
+        261.6211242675781,
+        1024.0,
+        393.40069580078125
+      ],
+      "valid_box": true,
+      "native_mask_pixels": 4023,
+      "rescaled_mask_pixels": 4021,
+      "rescaled_vs_native_iou": 0.9866633736725118
+    },
+    {
+      "class": "desk",
+      "bbox_original_xyxy": [
+        419.82861328125,
+        538.2318115234375,
+        1024.0,
+        681.205078125
+      ],
+      "valid_box": true,
+      "native_mask_pixels": 39260,
+      "rescaled_mask_pixels": 39258,
+      "rescaled_vs_native_iou": 0.9855354659248957
+    },
+    {
+      "class": "desk",
+      "bbox_original_xyxy": [
+        291.1361389160156,
+        249.66036987304688,
+        744.2420043945312,
+        417.1519470214844
+      ],
+      "valid_box": true,
+      "native_mask_pixels": 27253,
+      "rescaled_mask_pixels": 27180,
+      "rescaled_vs_native_iou": 0.9839268141560666
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "detections": 9,
+  "mean_iou": 1.0,
+  "min_iou": 1.0,
+  "records": [
+    {
+      "index": 0,
+      "class": "laptop",
+      "confidence": 0.8976180553436279,
+      "iou": 1.0,
+      "mismatched_pixels": 0,
+      "reference_pixels": 23694,
+      "opencv_pixels": 23694
+    },
+    {
+      "index": 1,
+      "class": "laptop",
+      "confidence": 0.792933464050293,
+      "iou": 1.0,
+      "mismatched_pixels": 0,
+      "reference_pixels": 32465,
+      "opencv_pixels": 32465
+    },
+    {
+      "index": 2,
+      "class": "desk",
+      "confidence": 0.5781700015068054,
+      "iou": 1.0,
+      "mismatched_pixels": 0,
+      "reference_pixels": 40832,
+      "opencv_pixels": 40832
+    },
+    {
+      "index": 3,
+      "class": "chair",
+      "confidence": 0.477211058139801,
+      "iou": 1.0,
+      "mismatched_pixels": 0,
+      "reference_pixels": 3929,
+      "opencv_pixels": 3929
+    },
+    {
+      "index": 4,
+      "class": "chair",
+      "confidence": 0.3732953667640686,
+      "iou": 1.0,
+      "mismatched_pixels": 0,
+      "reference_pixels": 1755,
+      "opencv_pixels": 1755
+    },
+    {
+      "index": 5,
+      "class": "desk",
+      "confidence": 0.2285914421081543,
+      "iou": 1.0,
+      "mismatched_pixels": 0,
+      "reference_pixels": 9759,
+      "opencv_pixels": 9759
+    },
+    {
+      "index": 6,
+      "class": "chair",
+      "confidence": 0.20012104511260986,
+      "iou": 1.0,
+      "mismatched_pixels": 0,
+      "reference_pixels": 1571,
+      "opencv_pixels": 1571
+    },
+    {
+      "index": 7,
+      "class": "desk",
+      "confidence": 0.1649658977985382,
+      "iou": 1.0,
+      "mismatched_pixels": 0,
+      "reference_pixels": 15325,
+      "opencv_pixels": 15325
+    },
+    {
+      "index": 8,
+      "class": "desk",
+      "confidence": 0.13838127255439758,
+      "iou": 1.0,
+      "mismatched_pixels": 0,
+      "reference_pixels": 10637,
+      "opencv_pixels": 10637
+    }
+  ]
+}

@@ -1,0 +1,718 @@
+{
+  "summary": {
+    "model": "YOLOE-26n-seg Variable-N",
+    "n": 7,
+    "threads": 2,
+    "images": 45,
+    "detections_total": 240,
+    "preprocess": {
+      "mean_ms": 6.058066733243726,
+      "p50_ms": 6.171842999719956,
+      "p95_ms": 9.07939980024821
+    },
+    "inference": {
+      "mean_ms": 401.1287095778041,
+      "p50_ms": 401.1824799999886,
+      "p95_ms": 402.6390356000775
+    },
+    "nms": {
+      "mean_ms": 1.0275077555787802,
+      "p50_ms": 0.9638720002840273,
+      "p95_ms": 1.448613399770693
+    },
+    "total": {
+      "mean_ms": 408.21428406662665,
+      "p50_ms": 408.1936910006334,
+      "p95_ms": 411.5524585993626
+    },
+    "pipeline_fps": 2.449693798164067,
+    "masks_included": false
+  },
+  "measurements": [
+    {
+      "filename": "openimages__16bb316c7c76b5a5.jpg",
+      "preprocess_ms": 9.954942000149458,
+      "inference_ms": 399.6490889994675,
+      "nms_ms": 1.139389999480045,
+      "total_ms": 410.743420999097,
+      "detections": 3,
+      "classes": [
+        "laptop",
+        "desk",
+        "laptop"
+      ]
+    },
+    {
+      "filename": "openimages__2edc0212721c4f22.jpg",
+      "preprocess_ms": 9.17212600052153,
+      "inference_ms": 401.5263139999661,
+      "nms_ms": 1.1225569996895501,
+      "total_ms": 411.82099700017716,
+      "detections": 6,
+      "classes": [
+        "backpack",
+        "desk",
+        "desk",
+        "laptop",
+        "desk",
+        "backpack"
+      ]
+    },
+    {
+      "filename": "openimages__46b3ee69cede9f7c.jpg",
+      "preprocess_ms": 4.6411180001086905,
+      "inference_ms": 402.2765179997805,
+      "nms_ms": 1.0329279994039098,
+      "total_ms": 407.9505639992931,
+      "detections": 4,
+      "classes": [
+        "laptop",
+        "laptop",
+        "desk",
+        "laptop"
+      ]
+    },
+    {
+      "filename": "openimages__6142543e417e4688.jpg",
+      "preprocess_ms": 6.238990999918315,
+      "inference_ms": 401.68353599983675,
+      "nms_ms": 1.115372000640491,
+      "total_ms": 409.03789900039556,
+      "detections": 6,
+      "classes": [
+        "backpack",
+        "backpack",
+        "backpack",
+        "backpack",
+        "backpack",
+        "door"
+      ]
+    },
+    {
+      "filename": "openimages__7408fef212a5d3bc.jpg",
+      "preprocess_ms": 3.573486999812303,
+      "inference_ms": 401.6703329998563,
+      "nms_ms": 0.9403160001966171,
+      "total_ms": 406.18413599986525,
+      "detections": 3,
+      "classes": [
+        "laptop",
+        "desk",
+        "laptop"
+      ]
+    },
+    {
+      "filename": "openimages__766de0978874e4ad.jpg",
+      "preprocess_ms": 7.1949000002859975,
+      "inference_ms": 401.324979000492,
+      "nms_ms": 1.4587799996661488,
+      "total_ms": 409.97865900044417,
+      "detections": 14,
+      "classes": [
+        "laptop",
+        "laptop",
+        "chair",
+        "laptop",
+        "desk",
+        "chair",
+        "chair",
+        "desk",
+        "laptop",
+        "laptop",
+        "chair",
+        "chair",
+        "chair",
+        "laptop"
+      ]
+    },
+    {
+      "filename": "openimages__7f23e1de7320aebd.jpg",
+      "preprocess_ms": 3.462783000031777,
+      "inference_ms": 400.8221450003475,
+      "nms_ms": 0.9679080003479612,
+      "total_ms": 405.25283600072726,
+      "detections": 3,
+      "classes": [
+        "laptop",
+        "fire extinguisher",
+        "desk"
+      ]
+    },
+    {
+      "filename": "openimages__9e0d20b6184e1da5.jpg",
+      "preprocess_ms": 7.935550000183866,
+      "inference_ms": 401.1824799999886,
+      "nms_ms": 1.0230940006294986,
+      "total_ms": 410.14112400080194,
+      "detections": 5,
+      "classes": [
+        "chair",
+        "chair",
+        "desk",
+        "chair",
+        "chair"
+      ]
+    },
+    {
+      "filename": "openimages__9e2c53451ec7bbc0.jpg",
+      "preprocess_ms": 3.44632099950104,
+      "inference_ms": 401.3574430000517,
+      "nms_ms": 1.3124650004101568,
+      "total_ms": 406.1162289999629,
+      "detections": 11,
+      "classes": [
+        "laptop",
+        "desk",
+        "laptop",
+        "laptop",
+        "chair",
+        "chair",
+        "chair",
+        "chair",
+        "chair",
+        "chair",
+        "desk"
+      ]
+    },
+    {
+      "filename": "openimages__b6ab01e24cac855b.jpg",
+      "preprocess_ms": 7.461901000169746,
+      "inference_ms": 400.49766399988584,
+      "nms_ms": 1.2164099998699385,
+      "total_ms": 409.17597499992553,
+      "detections": 9,
+      "classes": [
+        "laptop",
+        "laptop",
+        "chair",
+        "desk",
+        "chair",
+        "desk",
+        "desk",
+        "dining table",
+        "chair"
+      ]
+    },
+    {
+      "filename": "openimages__b7640a870db80373.jpg",
+      "preprocess_ms": 3.4680239996305318,
+      "inference_ms": 399.9694770000133,
+      "nms_ms": 1.1912429999938468,
+      "total_ms": 404.62874399963766,
+      "detections": 9,
+      "classes": [
+        "laptop",
+        "laptop",
+        "desk",
+        "chair",
+        "chair",
+        "desk",
+        "chair",
+        "desk",
+        "desk"
+      ]
+    },
+    {
+      "filename": "openimages__d0f4244d04835dc4.jpg",
+      "preprocess_ms": 7.473492999451992,
+      "inference_ms": 401.1530899997524,
+      "nms_ms": 0.8124639998641214,
+      "total_ms": 409.4390469990685,
+      "detections": 1,
+      "classes": [
+        "laptop"
+      ]
+    },
+    {
+      "filename": "openimages__e18f8379d3e272b5.jpg",
+      "preprocess_ms": 3.6049130003448226,
+      "inference_ms": 400.82586700009415,
+      "nms_ms": 1.426687000275706,
+      "total_ms": 405.8574670007147,
+      "detections": 15,
+      "classes": [
+        "laptop",
+        "chair",
+        "chair",
+        "chair",
+        "laptop",
+        "chair",
+        "desk",
+        "chair",
+        "desk",
+        "desk",
+        "chair",
+        "dining table",
+        "desk",
+        "chair",
+        "chair"
+      ]
+    },
+    {
+      "filename": "openimages__e4de4f4143491a9d.jpg",
+      "preprocess_ms": 4.46456300051068,
+      "inference_ms": 400.9672930005763,
+      "nms_ms": 1.279724000596616,
+      "total_ms": 406.7115800016836,
+      "detections": 10,
+      "classes": [
+        "laptop",
+        "laptop",
+        "laptop",
+        "laptop",
+        "laptop",
+        "desk",
+        "desk",
+        "desk",
+        "desk",
+        "chair"
+      ]
+    },
+    {
+      "filename": "openimages__fce8194fab48c500.jpg",
+      "preprocess_ms": 3.6089690001972485,
+      "inference_ms": 401.63299800042296,
+      "nms_ms": 0.8155010000336915,
+      "total_ms": 406.0574680006539,
+      "detections": 1,
+      "classes": [
+        "desk"
+      ]
+    },
+    {
+      "filename": "roboflow__000197_jpg.rf.e0bf884519ae1ea7c45b78e79a3cf3ee.jpg",
+      "preprocess_ms": 6.459102000007988,
+      "inference_ms": 401.3693120004973,
+      "nms_ms": 0.926057000469882,
+      "total_ms": 408.7544710009752,
+      "detections": 4,
+      "classes": [
+        "laptop",
+        "chair",
+        "laptop",
+        "desk"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG20250302163053_jpg.rf.077d35468c0816d58bd76170a5b6b560.jpg",
+      "preprocess_ms": 6.171842999719956,
+      "inference_ms": 401.43084900046233,
+      "nms_ms": 0.883704999978363,
+      "total_ms": 408.48639700016065,
+      "detections": 2,
+      "classes": [
+        "door",
+        "door"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG20250302163136_jpg.rf.d9e95e9fc25ce41055c8ac318b04741d.jpg",
+      "preprocess_ms": 9.373014999255247,
+      "inference_ms": 401.461405000191,
+      "nms_ms": 0.9202979999827221,
+      "total_ms": 411.754717999429,
+      "detections": 3,
+      "classes": [
+        "chair",
+        "chair",
+        "chair"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG20250302163747_jpg.rf.55e209c164bce12cb1d1874507dd05db.jpg",
+      "preprocess_ms": 6.444046999604325,
+      "inference_ms": 402.7296650001517,
+      "nms_ms": 0.6693349996567122,
+      "total_ms": 409.84304699941276,
+      "detections": 0,
+      "classes": []
+    },
+    {
+      "filename": "roboflow__IMG20250302164222_jpg.rf.f8696d36e0655216951e7528f144b2d5.jpg",
+      "preprocess_ms": 7.045640999422176,
+      "inference_ms": 401.72590499969374,
+      "nms_ms": 0.644777999696089,
+      "total_ms": 409.416323998812,
+      "detections": 0,
+      "classes": []
+    },
+    {
+      "filename": "roboflow__IMG20250302170924_jpg.rf.e407ef181a7ef8286c503b14e24dd7d3.jpg",
+      "preprocess_ms": 8.690310000019963,
+      "inference_ms": 402.75759099949937,
+      "nms_ms": 0.6909829999131034,
+      "total_ms": 412.13888399943244,
+      "detections": 0,
+      "classes": []
+    },
+    {
+      "filename": "roboflow__IMG20250303141410_jpg.rf.2fa4f1c193b34c127e8ba57bafa23dfa.jpg",
+      "preprocess_ms": 6.945567000002484,
+      "inference_ms": 400.7336810000197,
+      "nms_ms": 0.8727800004635355,
+      "total_ms": 408.55202800048573,
+      "detections": 3,
+      "classes": [
+        "door",
+        "door",
+        "door"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG20250305122407_jpg.rf.b7a6eafff49fdf43f4cad5dd5253e96e.jpg",
+      "preprocess_ms": 7.101306999174994,
+      "inference_ms": 401.20514499994897,
+      "nms_ms": 0.6990010006120428,
+      "total_ms": 409.005452999736,
+      "detections": 0,
+      "classes": []
+    },
+    {
+      "filename": "roboflow__IMG20250305123050_jpg.rf.c54039e544c5bfed702e066eafe24812.jpg",
+      "preprocess_ms": 6.865472999379563,
+      "inference_ms": 400.0746800002162,
+      "nms_ms": 0.8569460005674046,
+      "total_ms": 407.79709900016314,
+      "detections": 2,
+      "classes": [
+        "door",
+        "door"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG20250305183640_jpg.rf.0678bb688707af6e04ba88d4f9ca4aab.jpg",
+      "preprocess_ms": 8.708494999154937,
+      "inference_ms": 400.05708699936804,
+      "nms_ms": 0.7063339999149321,
+      "total_ms": 409.4719159984379,
+      "detections": 0,
+      "classes": []
+    },
+    {
+      "filename": "roboflow__IMG20250305184102_jpg.rf.98c338295a4c024ee92db0e43f0523ba.jpg",
+      "preprocess_ms": 6.935788000191678,
+      "inference_ms": 400.86279200022545,
+      "nms_ms": 0.8599279999543796,
+      "total_ms": 408.6585080003715,
+      "detections": 2,
+      "classes": [
+        "door",
+        "door"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG20250307171536_jpg.rf.ed02c518d457e61674b27c6b5c80a42d.jpg",
+      "preprocess_ms": 6.529529000545153,
+      "inference_ms": 401.05716200014285,
+      "nms_ms": 0.9009830000650254,
+      "total_ms": 408.48767400075303,
+      "detections": 3,
+      "classes": [
+        "door",
+        "chair",
+        "door"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG20250310173907_jpg.rf.4f96c2c931ea0173b712c0cf2edb1c2c.jpg",
+      "preprocess_ms": 6.935565999810933,
+      "inference_ms": 400.3689569999551,
+      "nms_ms": 0.7701679996898747,
+      "total_ms": 408.0746909994559,
+      "detections": 1,
+      "classes": [
+        "door"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG20250310174128_jpg.rf.6691155647f950a6f8ae4a52d761bb56.jpg",
+      "preprocess_ms": 6.432529000448994,
+      "inference_ms": 402.1764790004454,
+      "nms_ms": 0.8955379998951685,
+      "total_ms": 409.50454600078956,
+      "detections": 2,
+      "classes": [
+        "door",
+        "door"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG20250311112620_jpg.rf.287940f457334396e5962e7a0e4b10de.jpg",
+      "preprocess_ms": 6.9138440003371215,
+      "inference_ms": 399.60614099982195,
+      "nms_ms": 0.9512790002190741,
+      "total_ms": 407.47126400037814,
+      "detections": 3,
+      "classes": [
+        "chair",
+        "chair",
+        "desk"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG_3041_MOV-0093_jpg.rf.b7b9dd1ab5dfac5c44395484a229de24.jpg",
+      "preprocess_ms": 5.627433999507048,
+      "inference_ms": 401.4114029996563,
+      "nms_ms": 1.4155569997456041,
+      "total_ms": 408.4543939989089,
+      "detections": 12,
+      "classes": [
+        "chair",
+        "chair",
+        "chair",
+        "chair",
+        "dining table",
+        "fire extinguisher",
+        "chair",
+        "chair",
+        "chair",
+        "fire extinguisher",
+        "chair",
+        "dining table"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG_3041_MOV-0094_jpg.rf.01eca12901b2ae716058bee3c889717f.jpg",
+      "preprocess_ms": 6.028453999533667,
+      "inference_ms": 400.0868260000061,
+      "nms_ms": 1.4540949996444397,
+      "total_ms": 407.5693749991842,
+      "detections": 13,
+      "classes": [
+        "chair",
+        "chair",
+        "chair",
+        "chair",
+        "dining table",
+        "chair",
+        "desk",
+        "chair",
+        "chair",
+        "fire extinguisher",
+        "door",
+        "chair",
+        "chair"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG_3042_MOV-0177_jpg.rf.83cbec8265e3a3327306ff133cbcf6a4.jpg",
+      "preprocess_ms": 5.70289799998136,
+      "inference_ms": 401.19123499971465,
+      "nms_ms": 0.956724000388931,
+      "total_ms": 407.85085700008494,
+      "detections": 2,
+      "classes": [
+        "fire extinguisher",
+        "door"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG_3043_MOV-0019_jpg.rf.308f8efacb3c63e5d2c9903ba0f4207e.jpg",
+      "preprocess_ms": 6.046917000276153,
+      "inference_ms": 400.8745680002903,
+      "nms_ms": 1.2722060000669444,
+      "total_ms": 408.1936910006334,
+      "detections": 11,
+      "classes": [
+        "laptop",
+        "chair",
+        "desk",
+        "chair",
+        "chair",
+        "laptop",
+        "chair",
+        "desk",
+        "laptop",
+        "desk",
+        "chair"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG_3045_MOV-0190_jpg.rf.3c84ed26a5f53a0d6a505a4f5b64eab4.jpg",
+      "preprocess_ms": 5.608137999843166,
+      "inference_ms": 400.03736300059245,
+      "nms_ms": 0.9638720002840273,
+      "total_ms": 406.60937300071964,
+      "detections": 4,
+      "classes": [
+        "fire extinguisher",
+        "door",
+        "fire extinguisher",
+        "door"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG_5996_MOV-0335_jpg.rf.c854e667f86a535361ac94c061bb22bc.jpg",
+      "preprocess_ms": 6.966326000110712,
+      "inference_ms": 400.72514199982834,
+      "nms_ms": 0.7284459998118109,
+      "total_ms": 408.41991399975086,
+      "detections": 1,
+      "classes": [
+        "fire extinguisher"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG_5998_MOV-0170_jpg.rf.713c9530c1f812e4f03150cd7563d35c.jpg",
+      "preprocess_ms": 4.812692999621504,
+      "inference_ms": 398.928898000122,
+      "nms_ms": 0.9423530000276514,
+      "total_ms": 404.68394399977115,
+      "detections": 4,
+      "classes": [
+        "door",
+        "fire extinguisher",
+        "fire extinguisher",
+        "fire extinguisher"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG_6030_MOV-0005_jpg.rf.9f83c2d3777400c8981739004e062e6e.jpg",
+      "preprocess_ms": 4.815321999558364,
+      "inference_ms": 404.2206099993564,
+      "nms_ms": 1.0249459992337506,
+      "total_ms": 410.0608779981485,
+      "detections": 5,
+      "classes": [
+        "desk",
+        "backpack",
+        "door",
+        "chair",
+        "desk"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG_6030_MOV-0041_jpg.rf.70fe7964cd24b43e9f12287a1c807585.jpg",
+      "preprocess_ms": 4.748230000586773,
+      "inference_ms": 401.0364010000558,
+      "nms_ms": 1.1062240000683232,
+      "total_ms": 406.89085500071087,
+      "detections": 6,
+      "classes": [
+        "desk",
+        "laptop",
+        "laptop",
+        "chair",
+        "desk",
+        "chair"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG_6033_MOV-0083_jpg.rf.328d1da11d7361491c516e4fe0b4370c.jpg",
+      "preprocess_ms": 4.840136999519018,
+      "inference_ms": 400.40536300057283,
+      "nms_ms": 1.2557979998746305,
+      "total_ms": 406.5012979999665,
+      "detections": 10,
+      "classes": [
+        "desk",
+        "chair",
+        "fire extinguisher",
+        "chair",
+        "desk",
+        "chair",
+        "desk",
+        "desk",
+        "desk",
+        "chair"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG_6034_MOV-0027_jpg.rf.911e025e8be89743657e9c93e1776ae8.jpg",
+      "preprocess_ms": 4.791026000020793,
+      "inference_ms": 400.93362300012814,
+      "nms_ms": 0.8507609991283971,
+      "total_ms": 406.5754099992773,
+      "detections": 2,
+      "classes": [
+        "desk",
+        "desk"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG_6035_MOV-0020_jpg.rf.c32dec29ecb4b4f597b6c8e814a8d1e7.jpg",
+      "preprocess_ms": 4.930748999868229,
+      "inference_ms": 401.45069800018973,
+      "nms_ms": 1.3374830004977412,
+      "total_ms": 407.7189300005557,
+      "detections": 13,
+      "classes": [
+        "desk",
+        "desk",
+        "fire extinguisher",
+        "desk",
+        "chair",
+        "dining table",
+        "chair",
+        "desk",
+        "chair",
+        "chair",
+        "fire extinguisher",
+        "chair",
+        "desk"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG_6035_MOV-0038_jpg.rf.e47398535438b71b3c86a4487c5361e9.jpg",
+      "preprocess_ms": 4.820507999284018,
+      "inference_ms": 401.7694569993182,
+      "nms_ms": 1.5622619994246634,
+      "total_ms": 408.1522269980269,
+      "detections": 16,
+      "classes": [
+        "laptop",
+        "backpack",
+        "door",
+        "laptop",
+        "chair",
+        "chair",
+        "chair",
+        "desk",
+        "dining table",
+        "chair",
+        "laptop",
+        "chair",
+        "desk",
+        "dining table",
+        "chair",
+        "dining table"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG_6037_MOV-0041_jpg.rf.0e753781d52c704f931d49df0ddfcd93.jpg",
+      "preprocess_ms": 4.840600000534323,
+      "inference_ms": 401.93832800014206,
+      "nms_ms": 1.048705000357586,
+      "total_ms": 407.827633001034,
+      "detections": 6,
+      "classes": [
+        "desk",
+        "chair",
+        "chair",
+        "chair",
+        "desk",
+        "chair"
+      ]
+    },
+    {
+      "filename": "roboflow__IMG_6038_MOV-0041_jpg.rf.2010545fe52268bcd2301d74707490ad.jpg",
+      "preprocess_ms": 4.7794339998290525,
+      "inference_ms": 401.6259390000414,
+      "nms_ms": 1.2154650003139977,
+      "total_ms": 407.62083800018445,
+      "detections": 10,
+      "classes": [
+        "chair",
+        "chair",
+        "door",
+        "dining table",
+        "desk",
+        "chair",
+        "dining table",
+        "chair",
+        "dining table",
+        "chair"
+      ]
+    }
+  ]
+}

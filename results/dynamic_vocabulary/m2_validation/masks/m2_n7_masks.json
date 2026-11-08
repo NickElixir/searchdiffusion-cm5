@@ -1,0 +1,56 @@
+[
+  {
+    "class": "laptop",
+    "confidence": 0.8976184129714966,
+    "mask_pixels": 23694,
+    "nonempty": true
+  },
+  {
+    "class": "laptop",
+    "confidence": 0.7929346561431885,
+    "mask_pixels": 32465,
+    "nonempty": true
+  },
+  {
+    "class": "desk",
+    "confidence": 0.5781686305999756,
+    "mask_pixels": 40832,
+    "nonempty": true
+  },
+  {
+    "class": "chair",
+    "confidence": 0.477211058139801,
+    "mask_pixels": 3929,
+    "nonempty": true
+  },
+  {
+    "class": "chair",
+    "confidence": 0.373294472694397,
+    "mask_pixels": 1755,
+    "nonempty": true
+  },
+  {
+    "class": "desk",
+    "confidence": 0.228590726852417,
+    "mask_pixels": 9759,
+    "nonempty": true
+  },
+  {
+    "class": "chair",
+    "confidence": 0.20012089610099792,
+    "mask_pixels": 1571,
+    "nonempty": true
+  },
+  {
+    "class": "desk",
+    "confidence": 0.16496574878692627,
+    "mask_pixels": 15325,
+    "nonempty": true
+  },
+  {
+    "class": "desk",
+    "confidence": 0.13838118314743042,
+    "mask_pixels": 10637,
+    "nonempty": true
+  }
+]
