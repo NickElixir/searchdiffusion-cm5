@@ -7,7 +7,10 @@ import cv2
 import numpy as np
 import onnxruntime as ort
 
-from validate_numpy_nms import MODEL, preprocess, compute_iou
+try:
+    from .validate_numpy_nms import MODEL, preprocess, compute_iou
+except ImportError:
+    from validate_numpy_nms import MODEL, preprocess, compute_iou
 
 
 DATASET = Path.home() / "projects/searchdiffusion-cm5/data/benchmark_v1/images"
@@ -21,10 +24,10 @@ IOU = 0.70
 MAX_DET = 300
 
 
-def nms_with_coefficients(predictions):
+def nms_with_coefficients(predictions, n=N):
     raw = predictions[0].T
 
-    cls_scores = raw[:, 4:4 + N]
+    cls_scores = raw[:, 4:4 + n]
     classes = cls_scores.argmax(axis=1)
     scores = cls_scores.max(axis=1)
 
@@ -60,7 +63,7 @@ def nms_with_coefficients(predictions):
 
     return (
         boxes[selected].astype(np.float32),
-        raw[selected, 4 + N:4 + N + 32].astype(np.float32),
+        raw[selected, 4 + n:4 + n + 32].astype(np.float32),
         classes[selected],
         scores[selected],
     )
