@@ -1,0 +1,121 @@
+{
+  "config": {
+    "input_size": 640,
+    "vocabulary_size": 7,
+    "intra_op_threads": 2,
+    "inter_op_threads": 1,
+    "warmup_iterations": 5,
+    "confidence_threshold": 0.1,
+    "nms_iou_threshold": 0.7,
+    "max_detections": 300,
+    "include_jpeg_decode_in_total": false,
+    "thermal_threshold_c": 85.0,
+    "telemetry_sample_seconds": 0.2,
+    "names": [
+      "chair",
+      "door",
+      "fire extinguisher",
+      "desk",
+      "dining table",
+      "laptop",
+      "backpack"
+    ],
+    "image_count": 45,
+    "provider": "CPUExecutionProvider"
+  },
+  "artifacts": {
+    "model_sha256": "c2147ccf44bec1996a1ab4a0adf42dc10335e86f0275bbf1eacdea428a2e3518",
+    "vocabulary_sha256": "468d83bedf9a7806d0609a2a229fcd45694e80d16ac322a428f15d661acafbdc",
+    "masks_sha256": "1da6fc355f935dcf1dab8308664710d82656bb860ffca894bdc486f82a6df56f",
+    "mask_bitorder": "little"
+  },
+  "environment": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "platform": "Linux-6.8.0-1065-raspi-aarch64-with-glibc2.39",
+    "numpy": "2.2.4",
+    "opencv": "5.0.0",
+    "onnxruntime": "1.31.0"
+  },
+  "session_initialization_ms": 136.410412000032,
+  "stage_summary": {
+    "preprocess_ms": {
+      "mean_ms": 5.963361288902686,
+      "p50_ms": 5.6297539999832225,
+      "p95_ms": 8.650717399950734
+    },
+    "inference_ms": {
+      "mean_ms": 389.1088295555518,
+      "p50_ms": 386.18818400004784,
+      "p95_ms": 403.39170879997255
+    },
+    "detection_postprocess_ms": {
+      "mean_ms": 0.7815166444440061,
+      "p50_ms": 0.7232769999063748,
+      "p95_ms": 1.1572654000246985
+    },
+    "masks_ms": {
+      "mean_ms": 16.208879311094886,
+      "p50_ms": 9.832899000002726,
+      "p95_ms": 44.283088999964086
+    },
+    "total_ms": {
+      "mean_ms": 413.50975453332876,
+      "p50_ms": 409.44127400007346,
+      "p95_ms": 446.50063540011615
+    }
+  },
+  "fps": 2.4183226369800193,
+  "peak_rss_kib_linux": 687984,
+  "peak_sampled_temperature_c": 81.5,
+  "thermally_constrained": false,
+  "power_status": "unverified: sysfs samples are not independently validated",
+  "total_detections": 240,
+  "per_image_sha256": {
+    "openimages__16bb316c7c76b5a5.jpg": "3049676abe565a9f04056fb86a093087389f2f21e46b2ad9fe39d32b248bc64c",
+    "openimages__2edc0212721c4f22.jpg": "6a4d34cd2c0bbccb40528b3d39decd3e09a99675dbe20ed4c979e4c17db78722",
+    "openimages__46b3ee69cede9f7c.jpg": "366d83099a80eccd9f3abc212ef69da4d4da5d023daa61568881513b9ed4decc",
+    "openimages__6142543e417e4688.jpg": "0a69376406566315bee69a150d4a8f6f67b6998b657405e6843017f477ea95ba",
+    "openimages__7408fef212a5d3bc.jpg": "3e0406819c15de87895bbb48055aa92b557000c7a9fbb1d319eae00c2d40bae2",
+    "openimages__766de0978874e4ad.jpg": "d47bebc705f1511697fa35df3425c4cee9760a0a4247a1dddbec0f35f1d58d9b",
+    "openimages__7f23e1de7320aebd.jpg": "f7c9a170ab8b40da6d5f6cadf00f49ddc9b2719215a4791ee97299ea0ece1ed3",
+    "openimages__9e0d20b6184e1da5.jpg": "619455adec8858dafc8cfccd9b9a95da6f240306e2a204dea96bc3533ea67713",
+    "openimages__9e2c53451ec7bbc0.jpg": "8dc449e15650c40f2931359fbd8936e0d153e3909b43662ac54ec646c3b79ac1",
+    "openimages__b6ab01e24cac855b.jpg": "b8381def85e954abf7d91b6805f2809c35df4bacd1dd644f5e23028d14ab0cf3",
+    "openimages__b7640a870db80373.jpg": "ec558ed886469a01eefb82b6cc824cb12da31af84b85a68e04df93a3eeabfed8",
+    "openimages__d0f4244d04835dc4.jpg": "5316db8a3b90f16322fa65944975995bd08786c05dd1ed885d135b26a9d1ee9b",
+    "openimages__e18f8379d3e272b5.jpg": "cb04274759648e49e43893f8f93810dedd282efec5a657a0222721396cdec9c9",
+    "openimages__e4de4f4143491a9d.jpg": "9695e93883be04b7b8d6826fb4ad0cb2affcdfeaea648245671dd65baff9f7e0",
+    "openimages__fce8194fab48c500.jpg": "dca175b5c7dfd7eb9042dcd63ab0c8b337d8d0f5e9c9f4dfecadf4d60debac41",
+    "roboflow__000197_jpg.rf.e0bf884519ae1ea7c45b78e79a3cf3ee.jpg": "12dfc67155214c170bc7c289bb637f170791e897dce25f4dd596a7545810b7d6",
+    "roboflow__IMG20250302163053_jpg.rf.077d35468c0816d58bd76170a5b6b560.jpg": "cac22bbac206e186aaf36df744d60f6afc9247c5047d215948f12ef16efee632",
+    "roboflow__IMG20250302163136_jpg.rf.d9e95e9fc25ce41055c8ac318b04741d.jpg": "edc9ede8f8ca67b876ef3e488f871da2414b70e247dba1e6883507c485cfa553",
+    "roboflow__IMG20250302163747_jpg.rf.55e209c164bce12cb1d1874507dd05db.jpg": "b62aa48094540c8fc9167f4e577c099d3f0a6b403f8252e2da8dacec52f52a27",
+    "roboflow__IMG20250302164222_jpg.rf.f8696d36e0655216951e7528f144b2d5.jpg": "dd59253f222428f8e5bae95a19cf80716a5cc729ef0a50a28207b9e95f85b95e",
+    "roboflow__IMG20250302170924_jpg.rf.e407ef181a7ef8286c503b14e24dd7d3.jpg": "507e3cdbd4d3f0faa24baafb20fa2943df19c036e974b84625d2fc172a24c60e",
+    "roboflow__IMG20250303141410_jpg.rf.2fa4f1c193b34c127e8ba57bafa23dfa.jpg": "417884c52f540eb9a19f494528a9528c070191f45dbdff41d774eca8a9486a6a",
+    "roboflow__IMG20250305122407_jpg.rf.b7a6eafff49fdf43f4cad5dd5253e96e.jpg": "93bac35dba0c9ea8a8c689141959c5ec6c602fc2b9037dacebcf4726d4539206",
+    "roboflow__IMG20250305123050_jpg.rf.c54039e544c5bfed702e066eafe24812.jpg": "21b051dc353dc0c064763558435c8b3370de9754f90df1e8f096fa26d8db5f84",
+    "roboflow__IMG20250305183640_jpg.rf.0678bb688707af6e04ba88d4f9ca4aab.jpg": "d90626fe7ea6ada8b6678f8ae4e969e10558b48d6d97e2a766e368055e83c7bc",
+    "roboflow__IMG20250305184102_jpg.rf.98c338295a4c024ee92db0e43f0523ba.jpg": "76d5867121ca4a5e3070f0c74db8e71cdd5a5b97a4270ca9243f5b0e06f0d6c2",
+    "roboflow__IMG20250307171536_jpg.rf.ed02c518d457e61674b27c6b5c80a42d.jpg": "776ab768e81ddee0060d947a71f9784f187f9651694822c6b51988ee16cd9310",
+    "roboflow__IMG20250310173907_jpg.rf.4f96c2c931ea0173b712c0cf2edb1c2c.jpg": "8be6ee522f324df036fee978d465c8ec9ec14be3584994397404860f318c854a",
+    "roboflow__IMG20250310174128_jpg.rf.6691155647f950a6f8ae4a52d761bb56.jpg": "39c2f07d7b03a621dc11d889a57756e477f832962f0bf01f16099a132432d074",
+    "roboflow__IMG20250311112620_jpg.rf.287940f457334396e5962e7a0e4b10de.jpg": "2c8355fc1cd3921cef3fc5d55ee7276e7818074c28bf8424e783e7b01135267c",
+    "roboflow__IMG_3041_MOV-0093_jpg.rf.b7b9dd1ab5dfac5c44395484a229de24.jpg": "0d90734ba2ce26748145e9292b7c6edb0c561aff1727716af8ad6dd367f955c7",
+    "roboflow__IMG_3041_MOV-0094_jpg.rf.01eca12901b2ae716058bee3c889717f.jpg": "188061e1f153f7836bc88e36ecc82ecc638625980b97266c85de5e2904f322fc",
+    "roboflow__IMG_3042_MOV-0177_jpg.rf.83cbec8265e3a3327306ff133cbcf6a4.jpg": "612f39261d20993c4062b17795d1cd7190ee1bdd9481c77aff1a4c472463085b",
+    "roboflow__IMG_3043_MOV-0019_jpg.rf.308f8efacb3c63e5d2c9903ba0f4207e.jpg": "e69845ad85c26ff629721654fd35dff56120c1699b96f0a6b6a1c64edc7ca296",
+    "roboflow__IMG_3045_MOV-0190_jpg.rf.3c84ed26a5f53a0d6a505a4f5b64eab4.jpg": "a9f88984b3f9228cac7ee5b474e6730f3ae7b78a7dc759124f73cd6a05f08dca",
+    "roboflow__IMG_5996_MOV-0335_jpg.rf.c854e667f86a535361ac94c061bb22bc.jpg": "6d32d2a0bdc31af22c41232498c17cb88e0d142981402cb8475998e1fa442d4e",
+    "roboflow__IMG_5998_MOV-0170_jpg.rf.713c9530c1f812e4f03150cd7563d35c.jpg": "0bdce2142f592b9f02a490338325b74fd3df126309f68c426603e611ea837a54",
+    "roboflow__IMG_6030_MOV-0005_jpg.rf.9f83c2d3777400c8981739004e062e6e.jpg": "08c746d1bef9120f8a08663850e1f080f6f08de119a623697ae51f9c814e1f00",
+    "roboflow__IMG_6030_MOV-0041_jpg.rf.70fe7964cd24b43e9f12287a1c807585.jpg": "5c4a7df87588cee2272b95c08caab7ee9490748ae4c69f2da13ffa507e9ff665",
+    "roboflow__IMG_6033_MOV-0083_jpg.rf.328d1da11d7361491c516e4fe0b4370c.jpg": "2021615c1ad195899f54ab01ad8e7ecc601dc0080e7776f72f5e774c48fa68f0",
+    "roboflow__IMG_6034_MOV-0027_jpg.rf.911e025e8be89743657e9c93e1776ae8.jpg": "7ca7699eccd70a96a14b10469c509b3253802644670a584e00a31dc953aafe40",
+    "roboflow__IMG_6035_MOV-0020_jpg.rf.c32dec29ecb4b4f597b6c8e814a8d1e7.jpg": "f9985d44c34d16888547cfe455d7204cfc7b6c6958c9af81071ea4d4da8603dc",
+    "roboflow__IMG_6035_MOV-0038_jpg.rf.e47398535438b71b3c86a4487c5361e9.jpg": "92251c57f5e31464b3bd70ead8da952d8c770852b8e0cb8b9159bc3b0d426497",
+    "roboflow__IMG_6037_MOV-0041_jpg.rf.0e753781d52c704f931d49df0ddfcd93.jpg": "ef161a1c89fddae68dc41c5461e807b96864699631a894881163d006d9e6b61d",
+    "roboflow__IMG_6038_MOV-0041_jpg.rf.2010545fe52268bcd2301d74707490ad.jpg": "21ebd92376ff8277cb7a3ddd0c6ef388e2239d1db3dbc613d9dd3126c74c7f78"
+  },
+  "nonempty_masks": 240
+}

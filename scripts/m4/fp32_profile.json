@@ -1,0 +1,13 @@
+{
+  "input_size": 640,
+  "vocabulary_size": 7,
+  "intra_op_threads": 2,
+  "inter_op_threads": 1,
+  "warmup_iterations": 5,
+  "confidence_threshold": 0.1,
+  "nms_iou_threshold": 0.7,
+  "max_detections": 300,
+  "include_jpeg_decode_in_total": false,
+  "thermal_threshold_c": 85.0,
+  "telemetry_sample_seconds": 0.2
+}

@@ -1,0 +1,677 @@
+{
+  "schema_version": 1,
+  "current_yolo11n_phase_closeout_2026_11_19": {
+    "status": "BOUNDED_PHASE_CLOSED_NEGATIVE_OPTIMIZATION_OUTCOME; WHOLE_M4_PROVISIONAL_INCOMPLETE",
+    "scope": "YOLO11n FP32 vs selective-INT8 paired CM5 performance diagnostic plus separately reviewed retrospective GT32 saved-raw metrics",
+    "cm5_review": {
+      "verdict": "PASS for bounded performance-diagnostic measurement",
+      "method": "read-only evidence inspection",
+      "independently_reproduced": false,
+      "architect_decision": "ACCEPT bounded measurement PASS; REJECT selective-INT8 promotion; retain FP32; close bounded YOLO11n optimization phase"
+    },
+    "cm5_performance": {
+      "run_root": "results/m4/yolo11n-cm5-diagnostic-execution-20261119-luna-02/",
+      "manifest_sha256": "8b9462b3fd7357ab099440c46e87873c1e1c21626e2748f15ede757ae36219e8",
+      "fp32_sha256": "baf1c4449926d9e63a59ba441fd6c6727f4e8574ef89f794529a6f045aae555d",
+      "selective_int8_sha256": "084859c1a91e1a06a8b0496dc80fb786999738cb3c097712e490ecc6038fc88c",
+      "image_manifest_sha256": "d12ef06952c7649e1ecc30ee13ba23f361573a9013c5e208e46657dfdb828d6d",
+      "runtime": "ONNX Runtime 1.31.0; CPUExecutionProvider; intra/inter-op 2/1; ORT_ENABLE_ALL; profiling off; Python 3.12.3; NumPy 2.2.4; Pillow 13.0.0",
+      "protocol": "FP32 first; 5 warmups and 45 timed calls/model; 45 paired 640x640 inputs; confidence 0.25; class-aware NMS IoU 0.45; 80 classes; one block",
+      "statistics_ms": {
+        "fp32_model_only": {"n": 45, "mean": 305.624084, "median": 305.425553, "p95_linear": 315.938959, "population_stddev": 7.363258},
+        "selective_int8_model_only": {"n": 45, "mean": 289.389598, "median": 289.181991, "p95_linear": 292.023433, "population_stddev": 1.343634},
+        "fp32_pipeline": {"n": 45, "mean": 442.887281, "median": 356.515552, "p95_linear": 580.462780, "population_stddev": 183.003831, "max": 1200.302782},
+        "selective_int8_pipeline": {"n": 45, "mean": 420.927045, "median": 335.281494, "p95_linear": 548.343251, "population_stddev": 175.991632, "max": 1145.493498}
+      },
+      "latency_interpretation": "One-block descriptive mean latency reductions: 5.31% model-only (FP32/INT8 ratio 1.0561) and 4.96% pipeline (ratio 1.0522); no statistical significance, repeatability, or sustained-performance claim",
+      "telemetry": {
+        "samples": 805,
+        "temperature_c": [60.05, 74.9],
+        "cpu0_frequency_khz": [1500000, 2400000],
+        "sampled_current_history_unexpected_masks": [0, 0, 0],
+        "power_health": "UNKNOWN"
+      },
+      "process_memory": "VmHWM 745844 KiB (728.36 MiB), cumulative whole-process high-water mark; not per-model or per-configuration",
+      "raw_tensors_archived": false,
+      "numerical_parity_recomputed": false,
+      "actual_int8_kernel_coverage": "UNKNOWN; profiling disabled",
+      "evidence_report": "docs/m4/yolo11n-phase-final-20261119.md"
+    },
+    "gt32_quality": {
+      "report": "docs/m4/yolo11n-gt32-retrospective-diagnostic-20261119.md",
+      "review_verdict": "PASS for metric validity in bounded retrospective diagnostic; not quality acceptance",
+      "split": "32-image COCO train2017 subset; not official val2017 or unbiased validation",
+      "fp32_ap_50_95": 0.3671032197471169,
+      "selective_int8_ap_50_95": 0.3142029212853451,
+      "delta_percentage_points": -5.2900298462,
+      "proposed_max_loss_percentage_points": 1.0,
+      "quality_gate": "FAIL; selective promotion rejected",
+      "comparison_note": "GT32 evaluation and CM5 performance45 development sets differ; do not infer performance-set accuracy"
+    },
+    "other_candidates": "All-88 and selective INT8 promotion rejected; retain FP32; no retuning",
+    "historical_failures": "Earlier SCP/model-staging failures and metadata-parser abort before inference remain in their original records; later successful corrected packet resolves only the execution blocker for this diagnostic",
+    "m4_status": "PROVISIONAL/INCOMPLETE; M4.5 backend comparison and M4.6 sustained testing not performed",
+    "future_model_implementation": "NOT AUTHORIZED by this closeout",
+    "publication_permissions": "UNRESOLVED; no model/data publication permission inferred"
+  },
+  "current_coordination": {
+    "milestone": "M4.2",
+    "accepted_experiment": "m42-b2-cm5-20261115-e80a",
+    "status": "PASS",
+    "architect_decision": "ACCEPT/PASS and CONTINUE only narrow M4.2 closure; do not start M4.3",
+    "scope": "Exact FP32 CM5 N7 fixed 45-image operator-profile pass",
+    "final_review": "PASS; read-only evidence inspection, not independently reproduced hashes/tests/inference/parity",
+    "overall_m4_report": "PROVISIONAL",
+    "unstarted_not_validated": ["M4.3", "M4.4", "M4.5", "M4.6"],
+    "history_note": "Earlier audit/abort entries remain historical snapshots; raw B2 status is still completed_unreviewed"
+  },
+  "final_local_yolo11n_cycle_2026_11_19": {
+    "status": "LOCAL_CYCLE_DOCUMENTED; OVERALL_M4_PROVISIONAL_INCOMPLETE",
+    "independent_post_review": {
+      "verdict": "OVERALL FAIL for predeclared research-promotion gates; measurement/provenance VALID on inspected evidence",
+      "method": "read-only evidence inspection",
+      "independently_reproduced": false
+    },
+    "architect_decision": "ACCEPT gate FAIL; REJECT selective promotion; STOP both INT8 configs and retain FP32",
+    "ground_truth_accuracy_fail": false,
+    "models": {
+      "official_checkpoint_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "fp32_sha256": "baf1c4449926d9e63a59ba441fd6c6727f4e8574ef89f794529a6f045aae555d",
+      "fp32_bytes": 10701971,
+      "all88_int8_sha256": "57201bbaa5e34229c1b4cc05d591dcfea14443c1d84cbddcc42b991e6b2fcc65",
+      "all88_int8_bytes": 3188699,
+      "selective_int8_sha256": "084859c1a91e1a06a8b0496dc80fb786999738cb3c097712e490ecc6038fc88c",
+      "selective_int8_bytes": 4492610,
+      "original_artifacts_preserved": true,
+      "class_count": 80
+    },
+    "selective_holdout64": {
+      "capture_utc": "2026-11-18T22:09:22Z/2026-11-18T22:09:47Z",
+      "manifest_sha256": "de1db5b190bf38a6a955455220d0376fbe565fe1891a269000894d2805a22430",
+      "seed": 1,
+      "calibration": {"images": 64, "seed": 0, "COCO_train2017": 32, "OpenImages_v7": 32},
+      "development_images": 45,
+      "origin_counts": {"COCO_train2017": 32, "OpenImages_v7": 32},
+      "scene_group_independence": "UNKNOWN; two images share known leakage block; 62 scene labels unresolved",
+      "counts": {"fp32": 541, "matched": 418, "lost_fp32": 123, "added_int8": 59, "int8_total": 477},
+      "configuration": {"confidence": 0.25, "nms_iou": 0.45, "class_count": 80, "matching_iou_min": 0.5},
+      "gates": {
+        "matched_over_fp32": {"value": 0.7726432532347505, "minimum": 0.95, "result": "FAIL"},
+        "added_over_fp32": {"value": 0.10905730129390019, "maximum": 0.05, "result": "FAIL"},
+        "median_matched_iou": {"value": 0.9679190977671922, "minimum": 0.9, "result": "PASS"},
+        "linear_p95_matched_abs_score_error": {"value": 0.23959613442420954, "maximum": 0.05, "result": "FAIL"}
+      },
+      "gate_summary": "3 FAIL, 1 PASS; research promotion rejected",
+      "reviewer_reproduced_hashes_tests_or_inference": false
+    },
+    "all88_paired45": {
+      "counts": {"fp32": 184, "int8": 136, "matched": 122, "unmatched_fp32": 62, "unmatched_int8": 14},
+      "comparison_note": "different evaluation set/scope; no direct comparative-improvement claim"
+    },
+    "unknown_or_blocked": [
+      "ground-truth annotations/QA, mAP and task accuracy",
+      "inference latency, FPS, inference p50/p95",
+      "actual INT8 kernel execution/profile and CM5 validation",
+      "power, thermal and efficiency evidence",
+      "scene/group independence and generalization"
+    ],
+    "historical_ncnn_note": "67.864 ms is not a comparable FP32 baseline: precision/model linkage unknown; historical attempts aborted at 4/45, 10/45 and 2/45",
+    "next_step": "After separate authorization, GT annotation/QA on existing images, then a new study design before any PTQ; do not reuse holdout or run another candidate loop",
+    "whole_m4_completed": false,
+    "report": "docs/m4/yolo11n-local-int8-final-20261119.md",
+    "evidence": "results/m4/yolo11n-selective-paired64-capture-20261119-luna-01-execution-record-01/final-review-data/"
+  },
+  "gt32_postreview_saved_raw_diagnostic_2026_11_19": {
+    "status": "METRICS_REVIEW_PASS; ARCHITECT_ACCEPTED_VALID_FOR_DIAGNOSTIC; SELECTIVE_INT8_PROMOTION_REJECTED",
+    "additive_supersedes_prior_unknown": "The prior final_local_yolo11n_cycle_2026_11_19.unknown_or_blocked GT/mAP entry is a historical snapshot; GT/AP is now measured only for this retrospective 32-image COCO train2017 subset.",
+    "review": {
+      "actual_metric_review": "PASS",
+      "architect_decision": "ACCEPT metrics as valid for this bounded diagnostic; REJECT selective-INT8 promotion; retain FP32 baseline",
+      "quality_gate": "FAIL; absolute AP@[.50:.95] loss 5.2900298462 pp against proposed <=1 pp diagnostic threshold",
+      "worker_gate_record": "results/m4/yolo11n-gt32-chain-contract-20261119-luna-4d8b/chain-attempt01/reviewer-review.json",
+      "gate_role": "engineer-materialized machine-readable approval record; not a cryptographic signature",
+      "no_metric_rerun_after_review": true
+    },
+    "dataset": {
+      "split": "retrospective 32-image COCO train2017 subset; not official val2017 or independent/unbiased validation",
+      "gt_sha256": "c964a623aed320d65c85e7e65df79d5d0cf15cfa63ef13baf52acb79540dce01",
+      "images": 32,
+      "annotations": 393,
+      "crowd_annotations": 5,
+      "categories_mapped": 80,
+      "categories_with_support": 28,
+      "zero_support_categories_ap": 52,
+      "zero_support_ap_representation": null,
+      "other_32_openimages_holdout_images_have_gt": false,
+      "mixed45_has_gt": false,
+      "manual_qa": "BLOCKED",
+      "original_coco_flickr_local_byte_identity": "NOT_ATTESTED",
+      "clip_derived_gt": false,
+      "class_contract_changed": false
+    },
+    "metrics": {
+      "protocol": "saved raw outputs only; bbox COCO IoU 0.50:0.05:0.95; maxDets [1,10,100]; confidence >0.001; multilabel; classwise NMS IoU 0.7; no threshold tuning",
+      "score_units": "fractions; deltas are selective INT8 minus FP32",
+      "fp32": {
+        "AP@[.50:.95]": 0.3671032197471169,
+        "AP@.50": 0.5161945285287985,
+        "AP@.75": 0.3909675111008248,
+        "AR@100": 0.5463405215344899
+      },
+      "selective_int8": {
+        "AP@[.50:.95]": 0.3142029212853451,
+        "AP@.50": 0.4533687578885245,
+        "AP@.75": 0.3055912326815082,
+        "AR@100": 0.49509154881159106
+      },
+      "difference_fraction": {
+        "AP@[.50:.95]": -0.0529002984617718,
+        "AP@.50": -0.06282577064027406,
+        "AP@.75": -0.08537627841931661,
+        "AR@100": -0.0512489727228988
+      },
+      "difference_percentage_points": {
+        "AP@[.50:.95]": -5.29002984617718,
+        "AP@.50": -6.2825770640274055,
+        "AP@.75": -8.537627841931661,
+        "AR@100": -5.12489727228988
+      },
+      "prediction_counts": {
+        "fp32_low_confidence_saved_raw_predictions": 8085,
+        "selective_int8_low_confidence_saved_raw_predictions": 8445,
+        "note": "not confidence-0.25 screen detection counts"
+      }
+    },
+    "artifacts": {
+      "raw_chain_sha256": "4a3e268037093ee0889fb355a6e34e156a0affe357df6f44876fdc6d95d1951e",
+      "fp32_model_sha256": "baf1c4449926d9e63a59ba441fd6c6727f4e8574ef89f794529a6f045aae555d",
+      "selective_int8_model_sha256": "084859c1a91e1a06a8b0496dc80fb786999738cb3c097712e490ecc6038fc88c",
+      "fp32_predictions_sha256": "23c0ba218bb404334a973d90c9328f30a5214f3bd84e1a27512a6620e765b0df",
+      "selective_int8_predictions_sha256": "2453d832317d31911f6c0a27a806804dec958244deab464a809a0aaa2f8e3a44",
+      "fp32_metrics_sha256": "1240939b7b2a7f962f0cc17329962f3b76fb3ee59a02e4d65f5f9cd71ad297ac",
+      "selective_int8_metrics_sha256": "0fd19d1ce8ed53ed8807176eb7813743a62e735796c90b55bab4fa9486402d71",
+      "report": "docs/m4/yolo11n-gt32-retrospective-diagnostic-20261119.md",
+      "raw_results": "results/m4/yolo11n-gt32-ap32-postreview-20261119-luna-02/"
+    },
+    "unresolved": {
+      "cm5_metrics": "SUPERSEDED BY ADDITIVE CURRENT CLOSEOUT: one CM5 performance diagnostic completed and reviewer PASS by read-only inspection; see current_yolo11n_phase_closeout_2026_11_19",
+      "whole_m4": "INCOMPLETE",
+      "publication_final_refresh": "Bounded phase documentation refreshed after actual CM5 and GT32 verdicts; publication permissions remain separately unresolved",
+      "model_weights_annotations_dataset_publication": "BLOCKED pending license and permission review",
+      "next_planning_only": [],
+      "no_future_model_implementation_authorized": true,
+      "yolo11s": "EXCLUDED",
+      "experiments_authorized_by_this_entry": false
+    }
+  },
+  "user_directed_yolo11n_ncnn_track": {
+    "scope": "Separate detection-only investigation; does not change M4.2 YOLOE PASS or M4 milestone status",
+    "priority_order_preserved": [
+      "YOLO11n detection-only",
+      "YOLOE-26n-seg Variable-N ONNX",
+      "MobileCLIP2-B ONNX text encoder",
+      "YOLOE Text Head ONNX"
+    ],
+    "yolo11s": "excluded",
+    "decision": "STOP remote/hardware/inference after three throttle-warning aborts; no scientific PASS",
+    "attempts": [
+      {
+        "id": "yolo11n-ncnn-legacy-parser-abort-20261115-mluna-01",
+        "status": "ABORTED",
+        "measured_records": 4,
+        "expected_records": 45,
+        "reason": "throttle warning",
+        "raw_evidence": "results/m4/yolo11n-baseline-execution-20261115-mluna-01/",
+        "summary": "results/m4/yolo11n-baseline-execution-20261115-mluna-01/partial-run-summary.json",
+        "source_manifest": {
+          "controlled_baseline_packet.py": {
+            "path": "results/m4/yolo11n-baseline-controlled-20261115-mluna-07/retrieved/raw-snapshot/code/controlled_baseline_packet.py",
+            "sha256": "83d53072538a87f6386b16a432344b29d2a301cac8f2e46d7d8e3eb3e0168863"
+          },
+          "controlled_ncnn_baseline.py": {
+            "path": "results/m4/yolo11n-baseline-controlled-20261115-mluna-07/retrieved/raw-snapshot/code/controlled_ncnn_baseline.py",
+            "sha256": "7e6a4d7af52cad0091a615d9b00b5ad90d00474a0df9b73504d38a8e6720170a"
+          },
+          "image.py": {
+            "path": "results/m4/yolo11n-baseline-controlled-20261115-mluna-07/retrieved/raw-snapshot/code/image.py",
+            "sha256": "20b3356842dcda7404214a03aad2868ba50f4e4ad94fa1081a718ea0583a38e2"
+          },
+          "m43_conv_kernel_packet.py": {
+            "path": "results/m4/yolo11n-baseline-controlled-20261115-mluna-07/retrieved/raw-snapshot/code/m43_conv_kernel_packet.py",
+            "sha256": "8172ff3417de0e7c8f01e7c612a4041519c5d35379f93225bb8fa6e777924fdf"
+          },
+          "safety_v3.py": {
+            "path": "results/m4/yolo11n-baseline-controlled-20261115-mluna-07/retrieved/raw-snapshot/code/safety_v3.py",
+            "sha256": "ccd4293a0d596e77c8d0c92a8b7dc92de33da68da57476b871071f4e4ed7d900"
+          },
+          "watchdog_v2.py": {
+            "path": "results/m4/yolo11n-baseline-controlled-20261115-mluna-07/retrieved/raw-snapshot/code/watchdog_v2.py",
+            "sha256": "24152ddf150fdcb60d7ffbb32bc35f0a490c2cf343bf7459bc6892544c30b7cf"
+          }
+        }
+      },
+      {
+        "id": "yolo11n-ncnn-strict-parser-abort-20261116-luna-01",
+        "status": "ABORTED",
+        "measured_records": 10,
+        "raw_npz_outputs": 10,
+        "detections": 72,
+        "expected_records": 45,
+        "reason": "throttle warning",
+        "profile": "throttle-parser-v1",
+        "raw_evidence": "results/m4/yolo11n-baseline-execution-20261116-luna-01/",
+        "report": "results/m4/yolo11n-baseline-execution-20261116-luna-01/execution-report.md",
+        "packet": "results/m4/yolo11n-throttle-parser-fix-20261115-mluna-03/deployment-packet.json",
+        "packet_sha256": "37323c0721a1fdb3815b7e26925fd7db37bc6883cb7fe552ec97141900160c89",
+        "image_manifest_sha256": "d12ef06952c7649e1ecc30ee13ba23f361573a9013c5e208e46657dfdb828d6d",
+        "versioned_lifecycle_helper_sha256": "a9ae97d2b1efb92991886f789c28b33d51dbd01e9fb0ea67b2018bb90b907bd6",
+        "source_manifest_path": "results/m4/yolo11n-baseline-execution-20261116-luna-01/retrieved-final/raw-evidence-index.json",
+        "source_manifest": {
+          "controlled_baseline_packet.py": "64e4a215ed453c286edfb82d031f7e6e1c86b7a81eeac83fd748261d9e257c5d",
+          "controlled_ncnn_baseline.py": "7e6a4d7af52cad0091a615d9b00b5ad90d00474a0df9b73504d38a8e6720170a",
+          "image.py": "20b3356842dcda7404214a03aad2868ba50f4e4ad94fa1081a718ea0583a38e2",
+          "m43_conv_kernel_packet.py": "8172ff3417de0e7c8f01e7c612a4041519c5d35379f93225bb8fa6e777924fdf",
+          "m43_conv_kernel_packet_guard_profiles_v1.py": "a9ae97d2b1efb92991886f789c28b33d51dbd01e9fb0ea67b2018bb90b907bd6",
+          "safety_v4.py": "896f705535727703b050b53a6e9c8f36ea1f756bad054145427fb64079f3918b",
+          "throttle_sysfs_hex_v1.py": "e98b0ef0d09731658b11341109c31428b02e759b00a00155b53484ce604e19df",
+          "watchdog_v3.py": "3b964980ada025348b890fe3c582483814da794a9b5a1608233999326a5c6a76"
+        },
+        "guard_sources": {
+          "safety_v4.py": "896f705535727703b050b53a6e9c8f36ea1f756bad054145427fb64079f3918b",
+          "watchdog_v3.py": "3b964980ada025348b890fe3c582483814da794a9b5a1608233999326a5c6a76",
+          "throttle_sysfs_hex_v1.py": "e98b0ef0d09731658b11341109c31428b02e759b00a00155b53484ce604e19df"
+        }
+      },
+      {
+        "id": "yolo11n-ncnn-after-psu-abort-20261116-luna-01",
+        "status": "ABORTED",
+        "measured_records": 2,
+        "raw_npz_outputs": 3,
+        "nonempty_raw_npz_outputs": 2,
+        "empty_partial_npz_bytes": 0,
+        "detections": 8,
+        "expected_records": 45,
+        "reason": "throttle warning",
+        "profile": "throttle-parser-v1",
+        "user_reported_power_adapter_changed": true,
+        "adapter_details": "manufacturer/model/rating unknown; change not independently verified",
+        "raw_evidence": "results/m4/yolo11n-baseline-after-psu-20261116-luna-01/",
+        "report": "results/m4/yolo11n-baseline-after-psu-20261116-luna-01/reviewer-packet.md",
+        "packet": "results/m4/yolo11n-baseline-after-psu-20261116-luna-01/deployment-packet.json",
+        "packet_sha256": "fae2bff086aefc5a9fbcd040b16d932e85f64ba34a7df4b3b92bb767a307761a",
+        "reviewed_packet_sha256": "37323c0721a1fdb3815b7e26925fd7db37bc6883cb7fe552ec97141900160c89",
+        "image_manifest_sha256": "d12ef06952c7649e1ecc30ee13ba23f361573a9013c5e208e46657dfdb828d6d",
+        "versioned_lifecycle_helper_sha256": "a9ae97d2b1efb92991886f789c28b33d51dbd01e9fb0ea67b2018bb90b907bd6",
+        "source_manifest_path": "results/m4/yolo11n-baseline-after-psu-20261116-luna-01/local-run/retrieved/raw-evidence-index.json",
+        "source_manifest": {
+          "controlled_baseline_packet.py": "64e4a215ed453c286edfb82d031f7e6e1c86b7a81eeac83fd748261d9e257c5d",
+          "controlled_ncnn_baseline.py": "7e6a4d7af52cad0091a615d9b00b5ad90d00474a0df9b73504d38a8e6720170a",
+          "image.py": "20b3356842dcda7404214a03aad2868ba50f4e4ad94fa1081a718ea0583a38e2",
+          "m43_conv_kernel_packet.py": "8172ff3417de0e7c8f01e7c612a4041519c5d35379f93225bb8fa6e777924fdf",
+          "m43_conv_kernel_packet_guard_profiles_v1.py": "a9ae97d2b1efb92991886f789c28b33d51dbd01e9fb0ea67b2018bb90b907bd6",
+          "safety_v4.py": "896f705535727703b050b53a6e9c8f36ea1f756bad054145427fb64079f3918b",
+          "throttle_sysfs_hex_v1.py": "e98b0ef0d09731658b11341109c31428b02e759b00a00155b53484ce604e19df",
+          "watchdog_v3.py": "3b964980ada025348b890fe3c582483814da794a9b5a1608233999326a5c6a76"
+        },
+        "preflight": {
+          "temperature_c": 61.15,
+          "throttle_raw": "b'0\\n'",
+          "passed": true
+        },
+        "terminal_trigger": {
+          "time_utc": "2026-11-15T22:01:28.465165Z",
+          "raw_repr": "b'50000\\n'",
+          "base64": "NTAwMDAK",
+          "parsed_hex": "0x50000",
+          "current_sample_only": true
+        },
+        "postrun_hash_check": "passed, read-only, model_loaded=false; source/model/manifest identities match prelaunch"
+      }
+    ],
+    "shared_configuration": {
+      "input": [640, 640],
+      "threads": 4,
+      "warmup_forwards": 3,
+      "warmup_tensor": "zero-valued float32 input",
+      "measured_forward_cap": 45,
+      "total_forward_cap": 48,
+      "confidence": 0.25,
+      "classwise_nms_iou": 0.45,
+      "image_manifest_sha256": "d12ef06952c7649e1ecc30ee13ba23f361573a9013c5e208e46657dfdb828d6d",
+      "model_hashes": {
+        "model.ncnn.param": "a86e075ff708b84e3e0d920a37ce3e3d9c56665b7956326152a6f988f4c43911",
+        "model.ncnn.bin": "473134686ff9f37d94486736e61e0dd56bf0e5a9851e205c923b201ac80146ee",
+        "metadata.yaml": "6c4a8cd7d1144b954eccdf54e3b8670d3f89db0840469c0ed6e8bb9be265f849"
+      },
+      "ncnn_options": {
+        "num_threads": 4,
+        "use_fp16_storage": true,
+        "use_fp16_packed": true,
+        "use_fp16_arithmetic": true,
+        "use_int8_inference": true,
+        "use_vulkan_compute": false,
+        "use_packing_layout": true,
+        "use_winograd_convolution": true,
+        "use_sgemm_convolution": true
+      },
+      "precision": "backend-specific; model weight precision unknown; not labelled FP32",
+      "dataset": "Frozen 45-image mixed manifest; not COCO ground-truth evaluation; COCO accuracy unknown",
+      "quality": "No complete baseline, full-set quality metric, or scientific PASS"
+    },
+      "current_trigger_sample": {
+      "raw_repr": "b'50000\\n'",
+      "base64": "NTAwMDAK",
+      "abi_hex_value": "0x50000",
+      "scope": "current sample only; no inference about hardware cause and no historical numeric back-decoding"
+    },
+    "stop_conditions": [
+      "No more remote or hardware access",
+      "No inference or retries",
+      "No guard/parser changes",
+      "No firmware queries",
+      "No reset, governor, or power changes",
+      "Any later hardware work requires separate explicit user approval after packet review and any required user intervention"
+    ],
+      "historical_thread_wording_correction": "Earlier execution report incorrectly said the approved protocol requested 3 threads. Exact authorizing prompt specified 4 threads, 3 ZERO warmups, 45 measured, 48 total; both frozen packet and harness specify 4 threads."
+  },
+  "experiments": [
+    {
+      "id": "m42-profiler-audit-20261115",
+      "milestone": "M4.2",
+      "status": "PARTIAL",
+      "execution": "delegated_to_research-engineer",
+      "hypothesis": "Measured kernel events exclude warmup and profiling preserves FP32 outputs.",
+      "model_sha256_expected": "c2147ccf44bec1996a1ab4a0adf42dc10335e86f0275bbf1eacdea428a2e3518",
+      "configuration": {
+        "provider": "CPUExecutionProvider",
+        "optimization": "ORT_ENABLE_ALL",
+        "intra_op_threads": 2,
+        "inter_op_threads": 1,
+        "warmup_iterations": 5,
+        "evaluation_images_expected": 45,
+        "vocabulary_size": 7,
+        "input_size": [640, 640],
+        "confidence": 0.1,
+        "nms_iou": 0.7,
+        "max_detections": 300
+      },
+      "user_adapter_change_context": "User reported power adapter replaced before third attempt; manufacturer/model/rating unknown; not independently verified; no clean-power inference",
+      "fresh_measurements": null,
+      "raw_evidence": null,
+      "independent_review": "PARTIAL after second revision: substantive source defects appear addressed; execution, provenance and hardware evidence absent; minor metadata schema hardening remains",
+      "architect_decision": "Provisionally accept source corrections; pause pending command approval; no milestone advancement",
+      "revision_handoff": "docs/m4/m42-revision-20261115-engineer-02.md",
+      "revision_validation": "BLOCKED: zero tests collected or passed; pytest is not required; targeted unittest proposed subject to approval and dependencies",
+      "historical_raw_artifacts": "Located by reviewer under documented results/m4 paths; checksums not independently recomputed",
+      "hardware_availability": "UNKNOWN",
+      "acceptance_protocol": "M4_PROGRESS.md"
+    },
+    {
+      "id": "m42-b1-cm5-20261115-d93f",
+      "milestone": "M4.2",
+      "status": "ABORTED",
+      "model_started": false,
+      "reason": "First sensor RPC timeout before accepted preflight/model spawn; no retry",
+      "elapsed_seconds": 0.0563895870000124,
+      "raw_evidence": "/tmp/opencode/m42-b1-evidence-20261115-e14a/",
+      "remote_evidence": "/home/admin/projects/m42-b1-20261115-d93f/",
+      "scientific_pass": false,
+      "history_preserved": true
+    },
+    {
+      "id": "m42-b2-cm5-20261115-e80a",
+      "milestone": "M4.2",
+      "status": "PASS",
+      "execution_status": "completed_unreviewed",
+      "model_returncode": 0,
+      "independent_review": {
+        "verdict": "PASS",
+        "method": "read-only evidence inspection",
+        "independently_reproduced": {
+          "hashes": false,
+          "tests": false,
+          "inference": false,
+          "raw_output_parity": false
+        }
+      },
+      "architect_decision": "ACCEPT/PASS for exact FP32 CM5 N7 fixed45 operator profiling only",
+      "previous_handoff": "completed_unreviewed, final review PENDING; architect CONTINUE final review",
+      "report": "docs/m4/m42-b2-final-20261115.md",
+      "configuration": {
+        "provider": "CPUExecutionProvider",
+        "optimization": "ORT_ENABLE_ALL",
+        "intra_op_threads": 2,
+        "inter_op_threads": 1,
+        "warmup_iterations": 5,
+        "evaluation_images": 45,
+        "vocabulary_size": 7,
+        "input_size": [640, 640],
+        "confidence": 0.1,
+        "nms_iou": 0.7,
+        "max_detections": 300
+      },
+      "model_sha256": "c2147ccf44bec1996a1ab4a0adf42dc10335e86f0275bbf1eacdea428a2e3518",
+      "vocabulary_sha256": "468d83bedf9a7806d0609a2a229fcd45694e80d16ac322a428f15d661acafbdc",
+      "source_manifest_sha256": "3f1e84a436820328bc3c878334a231a7cc7b9c21f7f02710026e221e12d90edf",
+      "input_manifest_sha256": "9a555fa4fcb8dbf596062c090f4086939a265ba59e0154fe8a7a023c8d5ca769",
+      "dataset": "Historical M4.1 evaluation set, 45 sorted filename/SHA256 identities in final report; no calibration/random sampling",
+      "seed": null,
+      "git_revision": "57352659fc13e8337ee3f0af9e0c1c9dbfc64430",
+      "git_dirty_state": "Untracked source/config/docs/host venv; external status and source hashes retained",
+      "runtime": {
+        "python": "3.12.3",
+        "numpy": "2.2.4",
+        "opencv": "5.0.0",
+        "onnxruntime": "1.31.0",
+        "onnx_opset": 17
+      },
+      "wall_model_only_ms": {
+        "count": 45,
+        "mean": 421.1008423554934,
+        "p50": 416.48647200054256,
+        "p95": 434.4441443998221,
+        "population_stddev": 7.296035738499297
+      },
+      "elapsed_kernel_ms_per_image": {
+        "count": 45,
+        "mean": 417.4851777777778,
+        "p50": 412.65,
+        "p95": 430.86740000000003,
+        "population_stddev": 7.329361243318668
+      },
+      "kernel_shares_percent": {
+        "Conv": 60.27765829397642,
+        "QuickGelu": 14.539512859884367,
+        "Einsum": 14.532412142057153
+      },
+      "trace_validation": {
+        "events": 16752,
+        "total_model_runs": 50,
+        "excluded_warmups": 5,
+        "measured_runs": 45,
+        "kernel_invocations": 14985,
+        "aggregate_matches_report": true
+      },
+      "runtime_reported_quality": {
+        "detections": 240,
+        "per_image_passed": 45,
+        "max_box_abs_difference": 0,
+        "max_confidence_abs_difference": 0,
+        "minimum_mask_iou": 1,
+        "masks_bit_identical": true
+      },
+      "parity_recomputed": false,
+      "raw_output_tensors_archived": false,
+      "safety": {
+        "guard_pairs": 513,
+        "preflight_temperature_c": 63.9,
+        "sampled_max_temperature_c": 81.5,
+        "cleanup_errors": [],
+        "lifecycle_confirmed": true
+      },
+      "host_targeted_tests": {
+        "passed": 10,
+        "exit_code": 0,
+        "evidence": "/tmp/opencode/m42-stage-a-20261115-a91c/unittest.log"
+      },
+      "baseline_effective_optimization": "UNKNOWN",
+      "rss": null,
+      "rss_status": "NOT RECORDED",
+      "power_status": "UNKNOWN",
+      "raw_evidence": "/tmp/opencode/m42-b2-run-20261115-f91b/",
+      "recovery_evidence": "/tmp/opencode/m42-b2-recovery-20261115-a02c/",
+      "remote_evidence": "/home/admin/projects/m42-b2-20261115-e80a/",
+      "retention": "/tmp and remote presence are not archival guarantees; durable transfer not claimed",
+      "limitations": [
+        "Runtime comparison is not independently recomputed parity; new raw outputs/tensor hashes unavailable",
+        "Reviewer did not rerun hashes/tests/inference/parity",
+        "Baseline optimization UNKNOWN, no causal overhead/speedup claim",
+        "No RSS/full power/sustained/GT accuracy/other-N/INT8 validation"
+      ]
+    },
+    {
+      "id": "yolo11n-static-int8-paired45-20261118-luna-02",
+      "track": "separate user-directed YOLO11n detection-only research; not M4.2 evidence",
+      "status": "EXPLORATORY_MEASUREMENT_ACCEPTED_CANDIDATE_PROMOTION_REJECTED",
+      "independent_review": "PASS for exploratory paired measurement packet; separate later selective holdout review FAILs promotion gates",
+      "architect_disposition": "ACCEPT bounded all-88 measurement; REJECT both INT8 candidates for promotion after distinct experiments; retain FP32",
+      "accuracy_interpretation": "No GT accuracy FAIL or PASS; no GT/mAP/accuracy gate was run",
+      "models": {
+        "fp32_sha256": "baf1c4449926d9e63a59ba441fd6c6727f4e8574ef89f794529a6f045aae555d",
+        "fp32_bytes": 10701971,
+        "int8_sha256": "57201bbaa5e34229c1b4cc05d591dcfea14443c1d84cbddcc42b991e6b2fcc65",
+        "int8_bytes": 3188699,
+        "all_original_artifacts_preserved": true
+      },
+      "generation": {
+        "status": "one successful bounded generation after one retained failed scratch attempt",
+        "calibration_images": 64,
+        "calibration_sources": {
+          "COCO_train2017": 32,
+          "OpenImages_v7": 32
+        },
+        "source_id_and_byte_disjoint_from_eval45": true,
+        "scene_independence": "UNKNOWN",
+        "quantizer": "ORT static QDQ MinMax; QInt8 per-channel symmetric weights; QUInt8 asymmetric activations; reduce_range=false; preprocess=false",
+        "source_conv_nodes": 88,
+        "qdq_coverage": "88 have int8 weight/activation QDQ boundaries; structural classifier: 87 multi-scale per-channel, 1 strict-classifier unsupported/ambiguous, 0 identified FP32 fallback",
+        "ambiguous_node": "/model.23/dfl/conv/Conv",
+        "kernel_execution_proven": false,
+        "evidence": "results/m4/yolo11n-static-int8-generation-20261118-luna-02/"
+      },
+      "paired_capture": {
+        "status": "CAPTURE_COMPLETE",
+        "evaluation_images": 45,
+        "paired_feed_tensor_hashes_equal": 45,
+        "fp32_calls": 53,
+        "int8_calls": 50,
+        "fp32_archived_controls_passed": 3,
+        "runtime": "ONNX Runtime 1.31.0; CPUExecutionProvider; intra/inter-op 2/1; ORT_ENABLE_ALL; profiling off",
+        "postprocess": {
+          "confidence": 0.25,
+          "nms_iou": 0.45,
+          "matching": "class-aware greedy IoU >= 0.5"
+        },
+        "post_nms_outputs": {
+          "fp32": 184,
+          "int8": 136,
+          "matched": 122,
+          "unmatched_fp32": 62,
+          "unmatched_int8": 14,
+          "classes_with_unmatched_outputs": 21
+        },
+        "interpretation": "unmatched outputs only; not recall/false-positive rates; INT8 additions may be true positives",
+        "latency_measured": false,
+        "cm5_validated": false
+      },
+      "evidence": {
+        "report": "docs/m4/yolo11n-static-int8-paired45-20261118.md",
+        "capture": "results/m4/yolo11n-paired45-capture-20261118-luna-02/",
+        "analysis": "results/m4/yolo11n-paired45-analysis-20261118-luna-02/",
+        "execution": "results/m4/yolo11n-paired45-execution-20261118-luna-02/",
+        "git_revision": "57352659fc13e8337ee3f0af9e0c1c9dbfc64430",
+        "git_dirty": true
+      },
+      "next_work": {
+        "authorization": "STOP after final selective holdout: no further candidate generation/inference, PTQ tuning, profiling, benchmark, or CM5 in this cycle",
+        "preparation_status": "Read-only prep and one authorized selective generation/capture/analysis are complete; final independent post-review returned gate FAIL and architect rejected promotion",
+        "existing_inventory_evidence": {
+          "path": "results/m4/yolo11n-local45-int8-prep-20261118-luna-03/calibration-selection-summary.json",
+          "inventory_rows": 877,
+          "eligible_after_all_calibration_and_development_exclusions": 433,
+          "proposed_holdout_count": 64,
+          "seed": 1,
+          "origin_counts": {"coco_2017": 32, "openimages_v7": 32},
+          "proposed_holdout_manifest": "results/m4/yolo11n-selective-prep-20261118-luna-01/proposed-holdout64-manifest.json",
+          "proposed_holdout_sha256": "de1db5b190bf38a6a955455220d0376fbe565fe1891a269000894d2805a22430",
+          "inventory_sha256": "71030d3a8b53533461cd3b5eaab8609d1e024c25cad50993f45a9100c1e64ce6",
+          "overlapping_exclusion_flag_counts": {
+            "COCO_val_split": 19,
+            "calibration_exact_sha": 64,
+            "calibration_source_id": 64,
+            "calibration_dhash_le4": 64,
+          "development45_exact_sha": 30,
+          "development45_source_id": 0,
+          "development45_identifiable_source_ids": 15,
+          "development45_unresolved_source_metadata": 30,
+          "development45_dhash_le4": 30,
+            "unknown_origin_or_source_id": 361
+          },
+          "distinct_rows_with_any_exclusion_flag": 444,
+          "scene_independence": "UNKNOWN; source-ID disjointness only assessable for 15 identified development rows; exact-SHA/dHash checked across all 45"
+        },
+        "graph_partition": {
+          "source_fp32_sha256": "baf1c4449926d9e63a59ba441fd6c6727f4e8574ef89f794529a6f045aae555d",
+          "onnx_nodes": 355,
+          "opset": 17,
+          "original_conv_count": 88,
+          "selected_backbone_conv_count": 40,
+          "selected_neck_conv_count": 23,
+          "excluded_model23_detect_conv_count": 25,
+          "partition_sum": 88,
+          "evidence": "results/m4/yolo11n-selective-prep-20261118-luna-01/conv-partition.json",
+          "architecture_source": "Ultralytics 8.4.180 installed yolo11.yaml; model.23 Detect outputs are graph-reachable"
+        },
+        "prepared_config": "results/m4/yolo11n-selective-prep-20261118-luna-01/proposed-quantization-config.json",
+        "prepared_config_sha256": "df476358818ad49105f30b769d2c152042cea3a147001765b66c62f3dd682f06",
+        "authoritative_config_note": "Полный proposed-quantization-config.json — единственная authoritative config; proposed-selective-quantization-config.json — только sidecar списка узлов. Исторические all-88 config/candidate сохранены.",
+        "implementation_prep_report": "docs/m4/yolo11n-selective-int8-implementation-prep-20261119.md",
+          "implementation_prep_status": "Guarded-runner/mock preparation (13 targeted tests passed), one authorized generation, one locked holdout capture and one offline analysis completed; final review gate FAIL, selective promotion rejected.",
+        "implementation_prep_evidence_root": "results/m4/yolo11n-selective-implprep-20261119-luna-01/",
+          "generation_status": "HOST_ARTIFACT_GENERATED_STRUCTURAL_GATE_PASS; SELECTIVE_HOLDOUT_GATE_FAIL; PROMOTION_REJECTED",
+        "generation_run_root": "results/m4/yolo11n-selective-int8-generation-20261119-luna-01/",
+        "generation_candidate": "results/m4/yolo11n-selective-int8-generation-20261119-luna-01/output/attempt/yolo11n-int8.onnx",
+        "generation_candidate_sha256": "084859c1a91e1a06a8b0496dc80fb786999738cb3c097712e490ecc6038fc88c",
+        "generation_structural_audit": "63 выбранных Conv имеют валидный INT8 weight QDQ; 25 исключённых Conv имеют byte-identical FP32 weights; 0 missing/unsupported Conv; IO и class contract сохранены; ORT CPU load-only, run_calls=0",
+        "generation_evidence_summary": "results/m4/yolo11n-selective-int8-generation-20261119-luna-01/run-summary.md",
+        "generation_evidence_raw": "results/m4/yolo11n-selective-int8-generation-20261119-luna-01/output/attempt/generation-audit.json; packet.json; child.stdout; child.stderr; launcher-result.json",
+        "post_run_validation": "results/m4/yolo11n-selective-int8-generation-20261119-luna-01/post-run-validation-01/",
+          "generation_limitations": "Structural gate passed. One locked holdout capture and offline FP32-relative analysis later completed; 3/4 frozen pooled research gates failed. This is not a GT accuracy failure. No benchmark, actual INT8 kernel validation or CM5.",
+          "future_generation_status": "STOP both configurations: selective promotion rejected; no further inference, generation, PTQ tuning, benchmark or CM5 in this cycle.",
+          "class_metadata_sha256": "2cd5be6ee2b25be4a9e4a1bac7e04e699f561527df327bf71ea4ab9ccd1ebb36",
+          "final_independent_review": "OVERALL FAIL for research-promotion gates; measurement/provenance VALID on inspected evidence; read-only review, not independently reproduced",
+          "final_capture_root": "results/m4/yolo11n-selective-paired64-capture-20261119-luna-01/",
+          "final_execution_record": "results/m4/yolo11n-selective-paired64-capture-20261119-luna-01-execution-record-01/",
+          "final_result_counts": {"fp32": 541, "matched": 418, "lost_fp32": 123, "added_int8": 59, "int8_total": 477},
+          "final_gate_results": {"matched_over_fp32": "FAIL", "added_over_fp32": "FAIL", "median_matched_iou": "PASS", "linear_p95_matched_abs_score_error": "FAIL"},
+          "final_gt_accuracy": "UNKNOWN; no ground truth, annotations, QA or mAP",
+          "final_scene_independence": "UNKNOWN; pooled 64-image set, not 64 independent scenes",
+        "hypothesis": "keeping verified complete detection head FP32 while quantizing verified backbone/neck Conv nodes may reduce descriptive divergence; unproven and DFL causality not established",
+        "development_set": "original eval45 is development data for this post-outcome hypothesis",
+        "graph_partition_protocol": "completed read-only from exact FP32 ONNX plus Ultralytics 8.4.180 YAML: 40 backbone + 23 neck Conv selected; all 25 model.23 Detect-module Conv excluded; all 88 partitioned once; graph connectivity recorded",
+        "prospective_holdout": "64 frozen proposed unlabeled images from existing 877-path candidate inventory; 433 eligible after filters; seed 1, 32 COCO + 32 OpenImages, at most one per source ID; exact SHA/source-ID disjoint from calibration64 and development45; dHash Hamming >4 against both; do not inspect predictions; no downloads; scene independence UNKNOWN",
+        "if_holdout_or_graph_gate_fails": "stop and request architect decision; do not relabel smaller set confirmatory",
+        "predeclared_frozen_descriptive_gate_before_holdout_run": {
+          "matched_fp32_fraction_min": 0.95,
+          "unmatched_int8_fraction_max_relative_to_fp32": 0.05,
+          "median_matched_iou_min": 0.90,
+          "p95_absolute_matched_score_difference_max": 0.05,
+          "aggregation": "pool all 64 images before metrics; matched/total FP32; unmatched INT8 additions/total FP32; median IoU over all matched detections; p95 absolute score error over all matched detections using NumPy linear percentile; zero FP32 detections or zero matches => UNDEFINED, never PASS",
+          "holdout_grouping": "two images share domestic_fishbowl_desk/leakage block; 62 scene labels unresolved; pooled set, not 64 independent scenes",
+          "note": "frozen relative-to-FP32 exploratory preservation criteria; not GT accuracy or milestone requirements; no tuning after failure"
+        },
+        "separate_authorization_required_for_generation_or_inference": true
+      }
+    }
+  ]
+}

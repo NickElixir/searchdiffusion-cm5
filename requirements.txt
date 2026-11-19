@@ -1,0 +1,8 @@
+# Python 3.12; runtime CPU. Версии численных библиотек из отчёта M4.1.
+numpy==2.2.4
+onnxruntime==1.31.0
+# Версия wheel 5.0.0.93 предоставляет cv2.__version__ == 5.0.0.
+opencv-python-headless==5.0.0.93
+# Внешний CLIP tokenizer требует эти пакеты; точные версии фиксирует pip freeze.
+ftfy>=6,<7
+regex>=2024.11.6
