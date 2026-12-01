@@ -1,0 +1,17 @@
+/**:
+  ros__parameters:
+    camera_id: 0
+    width: 640
+    height: 480
+    fps: 15.0
+    encoding: "bgr8"
+    frame_id: "camera_optical_frame"
+    image_topic: "camera/image_raw"
+    camera_info_topic: "camera/camera_info"
+    camera_info_url: ""
+    queue_size: 1
+    publish_diagnostics: true
+    diagnostics_rate: 1.0
+    auto_reconnect: true
+    reconnect_delay_sec: 2.0
+    max_reconnect_attempts: 5

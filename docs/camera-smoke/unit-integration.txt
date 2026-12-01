@@ -1,0 +1,24 @@
+....................                                                     [100%]
+20 passed in 1.63s
+[INFO] [launch]: All log files can be found below <ros-home>/log/2026-12-01-15-38-28-369412-drone-4488
+[INFO] [launch]: Default logging verbosity is set to INFO
+test_isolated_streams_and_message_contract (ros_integration.TestStream.test_isolated_streams_and_message_contract) ... [INFO] [python3-1]: process started with pid [4513]
+[INFO] [python3-2]: process started with pid [4514]
+[python3-1] [INFO] [1796128709.436268082] [camera_test1.camera_node]: CameraInfo is uncalibrated (K[0] == 0)
+[python3-2] [INFO] [1796128709.436268453] [camera_test2.camera_node]: CameraInfo is uncalibrated (K[0] == 0)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 4.099s
+
+OK
+[INFO] [python3-2]: sending signal 'SIGINT' to process[python3-2]
+[INFO] [python3-1]: sending signal 'SIGINT' to process[python3-1]
+[INFO] [python3-1]: process has finished cleanly [pid 4513]
+[INFO] [python3-2]: process has finished cleanly [pid 4514]
+test_clean_exit (ros_integration.TestShutdown.test_clean_exit) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

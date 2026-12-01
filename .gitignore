@@ -11,3 +11,5 @@ data/*
 runs/
 results/
 *.log
+.camera_ws/
+.pytest_cache/

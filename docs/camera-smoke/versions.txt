@@ -1,0 +1,154 @@
+2026-12-01T15:37:15+03:00
+Model: Raspberry Pi Compute Module 5 Rev 1.0
+OS: Ubuntu 24.04.5 LTS
+Kernel: 6.8.0-1068-raspi
+ROS: jazzy
+Post-check: 0
+rpicam-apps build: v1.12.0 23-11-2026 (15:48:07)
+rpicam-apps capabilites: egl:0 qt:0 drm:0 libav:0
+libcamera build: v0.7.1
+1.5.0
+0.7.1
+1.12.0
+psmisc	23.7-1build1
+python3-colcon-core	0.21.3+upstream-1
+python3-colcon-package-information	0.4.1+upstream-1
+python3-colcon-python-setup-py	0.2.9-100
+python3-colcon-ros	0.5.0+upstream-1
+python3-pil:arm64	10.2.0-1ubuntu1.5
+python3-setuptools	68.1.2-2ubuntu1.2
+python3-yaml	6.0.1-2build2
+ros-jazzy-ament-index-python	1.8.4-1noble.20260519.010838
+ros-jazzy-diagnostic-msgs	5.3.8-1noble.20261105.120931
+ros-jazzy-launch	3.4.13-1noble.20261026.175626
+ros-jazzy-launch-ros	0.26.13-1noble.20261105.200859
+ros-jazzy-rcl-interfaces	2.0.4-1noble.20261105.110852
+ros-jazzy-rclpy	7.1.13-1noble.20261105.191212
+ros-jazzy-ros2launch	0.26.13-1noble.20261106.052706
+ros-jazzy-sensor-msgs	5.3.8-1noble.20261105.122054
+python3-colcon-core:
+  Installed: 0.21.3+upstream-1
+  Candidate: 0.21.3+upstream-1
+  Version table:
+ *** 0.21.3+upstream-1 500
+        500 http://packages.ros.org/ros2/ubuntu noble/main arm64 Packages
+        100 /var/lib/dpkg/status
+     0.15.2-1ubuntu1 500
+        500 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 Packages
+python3-colcon-ros:
+  Installed: 0.5.0+upstream-1
+  Candidate: 0.5.0+upstream-1
+  Version table:
+ *** 0.5.0+upstream-1 500
+        500 http://packages.ros.org/ros2/ubuntu noble/main arm64 Packages
+        100 /var/lib/dpkg/status
+     0.4.1-1 500
+        500 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 Packages
+python3-colcon-python-setup-py:
+  Installed: 0.2.9-100
+  Candidate: 0.2.9-100
+  Version table:
+ *** 0.2.9-100 500
+        500 http://packages.ros.org/ros2/ubuntu noble/main arm64 Packages
+        100 /var/lib/dpkg/status
+     0.2.8-1 500
+        500 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 Packages
+python3-colcon-package-information:
+  Installed: 0.4.1+upstream-1
+  Candidate: 0.4.1+upstream-1
+  Version table:
+ *** 0.4.1+upstream-1 500
+        500 http://packages.ros.org/ros2/ubuntu noble/main arm64 Packages
+        100 /var/lib/dpkg/status
+     0.3.3-2 500
+        500 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 Packages
+python3-setuptools:
+  Installed: 68.1.2-2ubuntu1.2
+  Candidate: 68.1.2-2ubuntu1.2
+  Version table:
+ *** 68.1.2-2ubuntu1.2 500
+        500 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 Packages
+        500 http://ports.ubuntu.com/ubuntu-ports noble-security/main arm64 Packages
+        100 /var/lib/dpkg/status
+     68.1.2-2ubuntu1 500
+        500 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 Packages
+psmisc:
+  Installed: 23.7-1build1
+  Candidate: 23.7-1build1
+  Version table:
+ *** 23.7-1build1 500
+        500 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 Packages
+        100 /var/lib/dpkg/status
+python3-pil:
+  Installed: 10.2.0-1ubuntu1.5
+  Candidate: 10.2.0-1ubuntu1.5
+  Version table:
+ *** 10.2.0-1ubuntu1.5 500
+        500 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 Packages
+        500 http://ports.ubuntu.com/ubuntu-ports noble-security/main arm64 Packages
+        100 /var/lib/dpkg/status
+     10.2.0-1build1 500
+        500 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 Packages
+python3-yaml:
+  Installed: 6.0.1-2build2
+  Candidate: 6.0.1-2build2
+  Version table:
+ *** 6.0.1-2build2 500
+        500 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 Packages
+        100 /var/lib/dpkg/status
+ros-jazzy-rclpy:
+  Installed: 7.1.13-1noble.20261105.191212
+  Candidate: 7.1.13-1noble.20261105.191212
+  Version table:
+ *** 7.1.13-1noble.20261105.191212 500
+        500 http://packages.ros.org/ros2/ubuntu noble/main arm64 Packages
+        100 /var/lib/dpkg/status
+ros-jazzy-rcl-interfaces:
+  Installed: 2.0.4-1noble.20261105.110852
+  Candidate: 2.0.4-1noble.20261105.110852
+  Version table:
+ *** 2.0.4-1noble.20261105.110852 500
+        500 http://packages.ros.org/ros2/ubuntu noble/main arm64 Packages
+        100 /var/lib/dpkg/status
+ros-jazzy-sensor-msgs:
+  Installed: 5.3.8-1noble.20261105.122054
+  Candidate: 5.3.8-1noble.20261105.122054
+  Version table:
+ *** 5.3.8-1noble.20261105.122054 500
+        500 http://packages.ros.org/ros2/ubuntu noble/main arm64 Packages
+        100 /var/lib/dpkg/status
+ros-jazzy-diagnostic-msgs:
+  Installed: 5.3.8-1noble.20261105.120931
+  Candidate: 5.3.8-1noble.20261105.120931
+  Version table:
+ *** 5.3.8-1noble.20261105.120931 500
+        500 http://packages.ros.org/ros2/ubuntu noble/main arm64 Packages
+        100 /var/lib/dpkg/status
+ros-jazzy-ament-index-python:
+  Installed: 1.8.4-1noble.20260519.010838
+  Candidate: 1.8.4-1noble.20260519.010838
+  Version table:
+ *** 1.8.4-1noble.20260519.010838 500
+        500 http://packages.ros.org/ros2/ubuntu noble/main arm64 Packages
+        100 /var/lib/dpkg/status
+ros-jazzy-launch:
+  Installed: 3.4.13-1noble.20261026.175626
+  Candidate: 3.4.13-1noble.20261026.175626
+  Version table:
+ *** 3.4.13-1noble.20261026.175626 500
+        500 http://packages.ros.org/ros2/ubuntu noble/main arm64 Packages
+        100 /var/lib/dpkg/status
+ros-jazzy-launch-ros:
+  Installed: 0.26.13-1noble.20261105.200859
+  Candidate: 0.26.13-1noble.20261105.200859
+  Version table:
+ *** 0.26.13-1noble.20261105.200859 500
+        500 http://packages.ros.org/ros2/ubuntu noble/main arm64 Packages
+        100 /var/lib/dpkg/status
+ros-jazzy-ros2launch:
+  Installed: 0.26.13-1noble.20261106.052706
+  Candidate: 0.26.13-1noble.20261106.052706
+  Version table:
+ *** 0.26.13-1noble.20261106.052706 500
+        500 http://packages.ros.org/ros2/ubuntu noble/main arm64 Packages
+        100 /var/lib/dpkg/status

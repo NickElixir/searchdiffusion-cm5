@@ -1,0 +1,1 @@
+"""Standalone SearchDiffusion camera publisher."""

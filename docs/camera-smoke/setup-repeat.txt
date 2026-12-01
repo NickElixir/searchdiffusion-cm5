@@ -1,0 +1,59 @@
+Model: Raspberry Pi Compute Module 5 Rev 1.0
+OS: Ubuntu 24.04.5 LTS
+Kernel: 6.8.0-1068-raspi
+Arch: aarch64
+uid=1000 gid=1000 groups=1000,4(adm),24(cdrom),27(sudo),30(dip),44(video),101(lxd)
+25:dtoverlay=vc4-kms-v3d
+34:camera_auto_detect=0
+38:dtoverlay=dwc2
+48:dtoverlay=vc4-kms-v3d,cma-128
+53:dtoverlay=vc4-kms-v3d,cma-128
+58:dtoverlay=dwc2,dr_mode=host
+61:dtoverlay=ov5647,cam0
+rpicam-apps build: v1.12.0 23-11-2026 (15:48:07)
+rpicam-apps capabilites: egl:0 qt:0 drm:0 libav:0
+libcamera build: v0.7.1
+rpicam-apps build: v1.12.0 23-11-2026 (15:48:07)
+rpicam-apps capabilites: egl:0 qt:0 drm:0 libav:0
+libcamera build: v0.7.1
+	librpicam_app.so.1 => <camera-stack-build>/prefix/lib/aarch64-linux-gnu/librpicam_app.so.1 (0x0000ffff8e6b0000)
+	libcamera.so.0.7 => <camera-stack-build>/prefix/lib/aarch64-linux-gnu/libcamera.so.0.7 (0x0000ffff8dfb0000)
+	libcamera-base.so.0.7 => <camera-stack-build>/prefix/lib/aarch64-linux-gnu/libcamera-base.so.0.7 (0x0000ffff8da00000)
+	libpisp.so.1 => <camera-stack-build>/prefix/lib/aarch64-linux-gnu/libpisp.so.1 (0x0000ffff8d6a0000)
+1.5.0
+0.7.1
+1.12.0
+Compatible CM5: 1; ROS Jazzy: 1; rpicam stack: 1
+План: workspace <workspace>/.camera_ws; kernel, boot config, firmware и apt sources не меняются.
+Затем: colcon build --packages-select searchdiffusion_camera и диагностика камеры.
+Starting >>> searchdiffusion_camera
+Finished <<< searchdiffusion_camera [1.68s]
+
+Summary: 1 package finished [1.82s]
+searchdiffusion_camera camera_node
+searchdiffusion_camera stream_probe
+ROS: jazzy; domain: 78
+Available cameras
+-----------------
+0 : ov5647 [2592x1944 10-bit GBRG] (/base/axi/pcie@120000/rp1/i2c@88000/ov5647@36)
+    Modes: 'SGBRG10_CSI2P' : 640x480 [62.50 fps - (16, 0)/2560x1920 crop]
+                             1296x972 [43.25 fps - (0, 0)/2592x1944 crop]
+                             1920x1080 [30.62 fps - (348, 434)/1928x1080 crop]
+                             2592x1944 [15.63 fps - (0, 0)/2592x1944 crop]
+[0:07:00.812105388] [3760]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+[0:07:00.815201053] [3763]  INFO RPI pisp.cpp:720 libpisp version v1.5.0 23-11-2026 (12:36:29)
+[0:07:00.834443435] [3763]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file <camera-stack-build>/prefix/share/libcamera/ipa/rpi/pisp/ov5647.json
+[0:07:00.869392792] [3763]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@120000/rp1/i2c@88000/ov5647@36' for pipeline handler rpi/pisp
+[0:07:00.869475015] [3763]  INFO RPI pisp.cpp:1181 Registered camera /base/axi/pcie@120000/rp1/i2c@88000/ov5647@36 to CFE device /dev/media0 and ISP device /dev/media2 using PiSP variant BCM2712_D0
+[0:07:00.873669686] [3763]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format RPBP
+Mode selection for 640:480:12:P(15)
+    SGBRG10_CSI2P,640x480/62.4961 - Score: 1000
+    SGBRG10_CSI2P,1296x972/43.247 - Score: 1287
+    SGBRG10_CSI2P,1920x1080/30.6185 - Score: 1636.67
+    SGBRG10_CSI2P,2592x1944/15.6335 - Score: 1854
+Stream configuration adjusted
+[0:07:00.874113355] [3760]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-YUV420/sYCC (1) 640x480-GBRG_PISP_COMP1/RAW
+[0:07:00.874316356] [3763]  INFO RPI pisp.cpp:1485 Sensor: /base/axi/pcie@120000/rp1/i2c@88000/ov5647@36 - Selected sensor format: 640x480-SGBRG10_1X10/RAW - Selected CFE format: 640x480-PC1g/RAW
+Halting: reached timeout of 2000 milliseconds.
+Короткий захват: 19 кадров YUV420 640×480, запрос 15 FPS. ROS stream не запущен.
+Отчёт: <workspace>/.camera_ws/versions.txt
