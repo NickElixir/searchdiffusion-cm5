@@ -1,0 +1,294 @@
+{
+  "scope": "short file-only benchmark, physical Raspberry Pi CM5, NCNN FP32, 320x320, two threads",
+  "local_run_id": "fast-detector-cm5-b0-b2-ncnn320-20261201-01",
+  "run_order": [
+    "r1:B0",
+    "r1:B2",
+    "r2:B2",
+    "r2:B0"
+  ],
+  "warmup_per_block": 5,
+  "dataset_manifest_sha256": "e7429d1e84265e8aea45e79f99dae593c5907e481ffa0abeb05807c6c9fb7919",
+  "mapping_sha256": "e7bb6c435725340814852d7722cb535002f199d537ce5076a8f73ebc1c93c4ff",
+  "staged_inventory_sha256": "a027638ec89f054f6b97a228ad72b17565f0ff28226f205e0bb9912ca193a722",
+  "host_export": {
+    "pass": true,
+    "input": {
+      "name": "in0",
+      "shape": [
+        3,
+        320,
+        320
+      ]
+    },
+    "output": {
+      "name": "out0",
+      "shape": [
+        1,
+        63,
+        2100
+      ],
+      "contract": "dense xywh in input pixels, class probabilities, external NMS"
+    },
+    "checks": {
+      "xywh": {
+        "atol": 0.01,
+        "rtol": 0.0001,
+        "max_abs": 0.00165557861328125,
+        "pass": true
+      },
+      "probability": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "max_abs": 2.9336661100387573e-08,
+        "pass": true
+      },
+      "probe_0_xywh": {
+        "atol": 0.01,
+        "rtol": 0.0001,
+        "max_abs": 0.00238037109375,
+        "pass": true
+      },
+      "probe_0_probability": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "max_abs": 2.9206275939941406e-06,
+        "pass": true
+      },
+      "probe_1_xywh": {
+        "atol": 0.01,
+        "rtol": 0.0001,
+        "max_abs": 0.0089111328125,
+        "pass": true
+      },
+      "probe_1_probability": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "max_abs": 1.8961727619171143e-06,
+        "pass": true
+      },
+      "probe_2_xywh": {
+        "atol": 0.01,
+        "rtol": 0.0001,
+        "max_abs": 0.003448486328125,
+        "pass": true
+      },
+      "probe_2_probability": {
+        "atol": 0.0001,
+        "rtol": 0.0001,
+        "max_abs": 1.7974525690078735e-07,
+        "pass": true
+      }
+    },
+    "files": {
+      "model.ncnn.param": {
+        "sha256": "6f33f023ace3de8b8adf5c2afbb5bdaf4e147bb4cca5ce77917a770de075c3f3",
+        "size_bytes": 26417
+      },
+      "model.ncnn.bin": {
+        "sha256": "5bc43ac93aa501b78a22c5092d1f804d8ed7f1f374fb8b2abd1fe44d0ba3997b",
+        "size_bytes": 9737004
+      },
+      "metadata.yaml": {
+        "sha256": "d367d1d204ff43616b76a7daaf5852a327f28ef739861d3a5f82a77f94f7b298",
+        "size_bytes": 1218
+      },
+      "parity_arrays.npz": {
+        "sha256": "a1e2ca72325cf8b71b335bbae60783f4044b9f666956fe07461fca42d9614eb6",
+        "size_bytes": 5613825
+      }
+    }
+  },
+  "b0_ncnn_files": {
+    "model.ncnn.param": {
+      "sha256": "56da82aa48c4b1397878e5aa0256992e3b1f0d4db557d81ace8e35b2120b9bf3",
+      "size_bytes": 26426
+    },
+    "model.ncnn.bin": {
+      "sha256": "233b7f796c85170167f2fcea2bf03dae17a756efcd30ab64c1ba1827ffa6279a",
+      "size_bytes": 10107876
+    },
+    "metadata.yaml": {
+      "sha256": "c25e3170e6dcba392e9c706ba28888e2175ed16776c318121c7e86e90c9945b3",
+      "size_bytes": 6000
+    },
+    "parity_arrays.npz": {
+      "sha256": "5f874f0b17e194f2fe1bded0e9aa754e6e3d7521922df2483498cfd228346c75",
+      "size_bytes": 6705106
+    }
+  },
+  "blocks": {
+    "r1:B0": {
+      "samples": 100,
+      "guard_samples": 159,
+      "threads": 2,
+      "size": 320,
+      "backend": "ncnn",
+      "runtime_version": "1.0.20260526",
+      "timings_sha256": "4ee25f2ede89a9044f864447b4e48c723abd5577d2972a24026172ad602964c1",
+      "temperature_preflight_c": 48.5,
+      "temperature_max_c": 56.2,
+      "throttle_decisions": [
+        "ALLOW_NO_REPORTED_BITS"
+      ],
+      "throttle_history_masks": [
+        0
+      ],
+      "inference": {
+        "mean_ms": 57.30535065000001,
+        "p50_ms": 57.172387,
+        "p95_ms": 58.2065982,
+        "fps_from_mean_ms": 17.450377471863526
+      },
+      "pipeline": {
+        "mean_ms": 73.85122682000001,
+        "p50_ms": 71.9151555,
+        "p95_ms": 81.51354805,
+        "fps_from_mean_ms": 13.540736465181986
+      },
+      "wall_fps_including_logging": 13.521382594572497,
+      "peak_process_rss_kib": 131084,
+      "cpu_percent_of_one_core_including_logging": 171.40027379607469,
+      "max_abs_vs_host_pytorch": {
+        "xywh": 0.00223541259765625,
+        "probability": 1.2665987014770508e-07
+      }
+    },
+    "r1:B2": {
+      "samples": 100,
+      "guard_samples": 138,
+      "threads": 2,
+      "size": 320,
+      "backend": "ncnn",
+      "runtime_version": "1.0.20260526",
+      "timings_sha256": "c1635730076e28026e3974202feb531ac2a8e061d3a4841e40642be403a1236b",
+      "temperature_preflight_c": 51.25,
+      "temperature_max_c": 56.75,
+      "throttle_decisions": [
+        "ALLOW_NO_REPORTED_BITS"
+      ],
+      "throttle_history_masks": [
+        0
+      ],
+      "inference": {
+        "mean_ms": 50.22540821,
+        "p50_ms": 50.3403695,
+        "p95_ms": 50.9248847,
+        "fps_from_mean_ms": 19.91024136267543
+      },
+      "pipeline": {
+        "mean_ms": 62.37190594,
+        "p50_ms": 60.8560945,
+        "p95_ms": 69.44817834999999,
+        "fps_from_mean_ms": 16.032859424914346
+      },
+      "wall_fps_including_logging": 15.998909591117231,
+      "peak_process_rss_kib": 108016,
+      "cpu_percent_of_one_core_including_logging": 178.5506296461285,
+      "max_abs_vs_host_pytorch": {
+        "xywh": 0.00223541259765625,
+        "probability": 3.864988684654236e-08
+      },
+      "real_frame_max_abs_vs_host_pytorch": [
+        {
+          "xywh": 0.00274658203125,
+          "probability": 2.4437904357910156e-06
+        },
+        {
+          "xywh": 0.00994873046875,
+          "probability": 3.2186508178710938e-06
+        },
+        {
+          "xywh": 0.00665283203125,
+          "probability": 1.6670674085617065e-07
+        }
+      ]
+    },
+    "r2:B2": {
+      "samples": 100,
+      "guard_samples": 138,
+      "threads": 2,
+      "size": 320,
+      "backend": "ncnn",
+      "runtime_version": "1.0.20260526",
+      "timings_sha256": "6bd1fb9015cf08edacbd3283ff836093dc99d242fa39536865b9aa92236eb317",
+      "temperature_preflight_c": 54.0,
+      "temperature_max_c": 58.95,
+      "throttle_decisions": [
+        "ALLOW_NO_REPORTED_BITS"
+      ],
+      "throttle_history_masks": [
+        0
+      ],
+      "inference": {
+        "mean_ms": 49.77480044000001,
+        "p50_ms": 49.653923500000005,
+        "p95_ms": 50.70087645,
+        "fps_from_mean_ms": 20.090487378355824
+      },
+      "pipeline": {
+        "mean_ms": 61.91094992999999,
+        "p50_ms": 60.5474695,
+        "p95_ms": 68.6345966,
+        "fps_from_mean_ms": 16.152231570193262
+      },
+      "wall_fps_including_logging": 16.118428214519263,
+      "peak_process_rss_kib": 108140,
+      "cpu_percent_of_one_core_including_logging": 178.37628878015514,
+      "max_abs_vs_host_pytorch": {
+        "xywh": 0.00223541259765625,
+        "probability": 3.864988684654236e-08
+      },
+      "real_frame_max_abs_vs_host_pytorch": [
+        {
+          "xywh": 0.00274658203125,
+          "probability": 2.4437904357910156e-06
+        },
+        {
+          "xywh": 0.00994873046875,
+          "probability": 3.2186508178710938e-06
+        },
+        {
+          "xywh": 0.00665283203125,
+          "probability": 1.6670674085617065e-07
+        }
+      ]
+    },
+    "r2:B0": {
+      "samples": 100,
+      "guard_samples": 161,
+      "threads": 2,
+      "size": 320,
+      "backend": "ncnn",
+      "runtime_version": "1.0.20260526",
+      "timings_sha256": "b9f525367dee610895e90871278e03cdad17e76f67e4eb8ce80d71b80f5228eb",
+      "temperature_preflight_c": 54.55,
+      "temperature_max_c": 58.4,
+      "throttle_decisions": [
+        "ALLOW_NO_REPORTED_BITS"
+      ],
+      "throttle_history_masks": [
+        0
+      ],
+      "inference": {
+        "mean_ms": 58.18777865999999,
+        "p50_ms": 58.017828,
+        "p95_ms": 59.3285843,
+        "fps_from_mean_ms": 17.185739394575474
+      },
+      "pipeline": {
+        "mean_ms": 74.84219218999999,
+        "p50_ms": 73.0477145,
+        "p95_ms": 82.27897899999999,
+        "fps_from_mean_ms": 13.361447209634441
+      },
+      "wall_fps_including_logging": 13.342494608572752,
+      "peak_process_rss_kib": 130956,
+      "cpu_percent_of_one_core_including_logging": 171.53212413033182,
+      "max_abs_vs_host_pytorch": {
+        "xywh": 0.00223541259765625,
+        "probability": 1.2665987014770508e-07
+      }
+    }
+  }
+}
