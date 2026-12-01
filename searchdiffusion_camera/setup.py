@@ -8,7 +8,7 @@ setup(
     data_files=[
         ("share/ament_index/resource_index/packages", ["resource/searchdiffusion_camera"]),
         ("share/searchdiffusion_camera", ["package.xml"]),
-        ("share/searchdiffusion_camera/config", ["config/camera.yaml"]),
+        ("share/searchdiffusion_camera/config", ["config/camera.yaml", "config/camera_30fps.yaml"]),
         ("share/searchdiffusion_camera/launch", ["launch/camera.launch.py"]),
     ],
     install_requires=["setuptools"],

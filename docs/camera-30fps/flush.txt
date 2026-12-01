@@ -1,0 +1,24 @@
+=== raw 15 --flush ===
+{"stage": "read", "count": 120, "fps": 15.0, "median_ms": 66.632, "p95_ms": 67.136, "maximum_ms": 67.328}
+=== spin_once 15 --flush ===
+STATUS 137 ('streaming', '', 0, 0, 0, 1796130766595729113)
+{"stage": "publish_callback", "count": 240, "fps": 30.0, "median_ms": 0.804, "p95_ms": 2.598, "maximum_ms": 3.009}
+{"stage": "read", "count": 120, "fps": 15.0, "median_ms": 61.78, "p95_ms": 63.41, "maximum_ms": 64.622}
+{"stage": "convert", "count": 120, "fps": 15.0, "median_ms": 4.786, "p95_ms": 4.868, "maximum_ms": 4.904}
+{"stage": "image_init", "count": 120, "fps": 15.0, "median_ms": 0.587, "p95_ms": 0.619, "maximum_ms": 1.033}
+{"stage": "publish_image", "count": 120, "fps": 15.0, "median_ms": 1.386, "p95_ms": 1.487, "maximum_ms": 1.533}
+{"stage": "publish_info", "count": 120, "fps": 15.0, "median_ms": 0.15, "p95_ms": 0.172, "maximum_ms": 0.229}
+92 frames, 91 matched CameraInfo, 6.07 s, 15.00 FPS, max gap 0.067 s, 640x480 bgr8
+Publisher diagnostics: {'connected': 'true', 'capture_status': 'streaming', 'published_frames': '92', 'dropped_frames': '0', 'capture_errors': '0', 'last_successful_frame_ros_ns': '1796130763596507355', 'reconnect_attempts': '0', 'requested_fps': '15.0', 'observed_publish_fps': '15.00', 'calibration': 'uncalibrated'}
+=== raw 30 --flush ===
+{"stage": "read", "count": 240, "fps": 30.0, "median_ms": 33.288, "p95_ms": 34.07, "maximum_ms": 36.7}
+=== spin_once 30 --flush ===
+STATUS 284 ('streaming', '', 0, 0, 0, 1796130788253733101)
+{"stage": "publish_callback", "count": 480, "fps": 60.0, "median_ms": 0.815, "p95_ms": 2.628, "maximum_ms": 3.095}
+{"stage": "read", "count": 240, "fps": 30.0, "median_ms": 28.653, "p95_ms": 29.857, "maximum_ms": 30.81}
+{"stage": "convert", "count": 240, "fps": 30.0, "median_ms": 4.548, "p95_ms": 4.833, "maximum_ms": 5.055}
+{"stage": "image_init", "count": 240, "fps": 30.0, "median_ms": 0.624, "p95_ms": 0.684, "maximum_ms": 1.258}
+{"stage": "publish_image", "count": 240, "fps": 30.0, "median_ms": 1.341, "p95_ms": 1.431, "maximum_ms": 1.511}
+{"stage": "publish_info", "count": 240, "fps": 30.0, "median_ms": 0.152, "p95_ms": 0.226, "maximum_ms": 0.266}
+182 frames, 181 matched CameraInfo, 6.01 s, 30.09 FPS, max gap 0.034 s, 640x480 bgr8
+Publisher diagnostics: {'connected': 'true', 'capture_status': 'streaming', 'published_frames': '164', 'dropped_frames': '0', 'capture_errors': '0', 'last_successful_frame_ros_ns': '1796130784256813365', 'reconnect_attempts': '0', 'requested_fps': '30.0', 'observed_publish_fps': '30.00', 'calibration': 'uncalibrated'}

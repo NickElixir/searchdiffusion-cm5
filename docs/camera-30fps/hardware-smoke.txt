@@ -1,0 +1,151 @@
+2026-12-01T16:13:31+03:00
+Model: Raspberry Pi Compute Module 5 Rev 1.0
+OS: Ubuntu 24.04.5 LTS
+Kernel: 6.8.0-1068-raspi
+Arch: aarch64
+uid=1000 gid=1000 groups=1000,4(adm),24(cdrom),27(sudo),30(dip),44(video),101(lxd)
+25:dtoverlay=vc4-kms-v3d
+34:camera_auto_detect=0
+38:dtoverlay=dwc2
+48:dtoverlay=vc4-kms-v3d,cma-128
+53:dtoverlay=vc4-kms-v3d,cma-128
+58:dtoverlay=dwc2,dr_mode=host
+61:dtoverlay=ov5647,cam0
+rpicam-apps build: v1.12.0 23-11-2026 (15:48:07)
+rpicam-apps capabilites: egl:0 qt:0 drm:0 libav:0
+libcamera build: v0.7.1
+rpicam-apps build: v1.12.0 23-11-2026 (15:48:07)
+rpicam-apps capabilites: egl:0 qt:0 drm:0 libav:0
+libcamera build: v0.7.1
+	librpicam_app.so.1 => <camera-stack-build>/prefix/lib/aarch64-linux-gnu/librpicam_app.so.1 (0x0000ffff84210000)
+	libcamera.so.0.7 => <camera-stack-build>/prefix/lib/aarch64-linux-gnu/libcamera.so.0.7 (0x0000ffff83b10000)
+	libcamera-base.so.0.7 => <camera-stack-build>/prefix/lib/aarch64-linux-gnu/libcamera-base.so.0.7 (0x0000ffff83560000)
+	libpisp.so.1 => <camera-stack-build>/prefix/lib/aarch64-linux-gnu/libpisp.so.1 (0x0000ffff83200000)
+1.5.0
+0.7.1
+1.12.0
+Compatible CM5: 1; ROS Jazzy: 1; rpicam stack: 1
+python3-pil:arm64	10.2.0-1ubuntu1.5
+python3-yaml	6.0.1-2build2
+ros-jazzy-ros-base	0.11.0-1noble.20261106.065144
+crw-rw---- 1 root video 239,  0 Nov 24 21:51 /dev/media0
+crw-rw---- 1 root video 239,  1 Nov 24 21:51 /dev/media1
+crw-rw---- 1 root video 239,  2 Nov 24 21:51 /dev/media2
+crw-rw---- 1 root video 239,  3 Nov 24 21:51 /dev/media3
+crw-rw---- 1 root video  81,  6 Nov 24 21:51 /dev/video0
+crw-rw---- 1 root video  81,  8 Nov 24 21:51 /dev/video1
+crw-rw---- 1 root video  81, 11 Nov 24 21:51 /dev/video19
+crw-rw---- 1 root video  81,  9 Nov 24 21:51 /dev/video2
+crw-rw---- 1 root video  81,  0 Nov 24 21:51 /dev/video20
+crw-rw---- 1 root video  81,  1 Nov 24 21:51 /dev/video21
+crw-rw---- 1 root video  81,  2 Nov 24 21:51 /dev/video22
+crw-rw---- 1 root video  81,  3 Nov 24 21:51 /dev/video23
+crw-rw---- 1 root video  81,  4 Nov 24 21:51 /dev/video24
+crw-rw---- 1 root video  81,  5 Nov 24 21:51 /dev/video25
+crw-rw---- 1 root video  81,  7 Nov 24 21:51 /dev/video26
+crw-rw---- 1 root video  81, 10 Nov 24 21:51 /dev/video27
+crw-rw---- 1 root video  81, 13 Nov 24 21:51 /dev/video28
+crw-rw---- 1 root video  81, 16 Nov 24 21:51 /dev/video29
+crw-rw---- 1 root video  81, 12 Nov 24 21:51 /dev/video3
+crw-rw---- 1 root video  81, 19 Nov 24 21:51 /dev/video30
+crw-rw---- 1 root video  81, 21 Nov 24 21:51 /dev/video31
+crw-rw---- 1 root video  81, 24 Nov 24 21:51 /dev/video32
+crw-rw---- 1 root video  81, 25 Nov 24 21:51 /dev/video33
+crw-rw---- 1 root video  81, 26 Nov 24 21:51 /dev/video34
+crw-rw---- 1 root video  81, 27 Nov 24 21:51 /dev/video35
+crw-rw---- 1 root video  81, 28 Nov 24 21:51 /dev/video36
+crw-rw---- 1 root video  81, 29 Nov 24 21:51 /dev/video37
+crw-rw---- 1 root video  81, 14 Nov 24 21:51 /dev/video4
+crw-rw---- 1 root video  81, 15 Nov 24 21:51 /dev/video5
+crw-rw---- 1 root video  81, 17 Nov 24 21:51 /dev/video6
+crw-rw---- 1 root video  81, 18 Nov 24 21:51 /dev/video7
+Available cameras
+-----------------
+0 : ov5647 [2592x1944 10-bit GBRG] (/base/axi/pcie@120000/rp1/i2c@88000/ov5647@36)
+    Modes: 'SGBRG10_CSI2P' : 640x480 [62.50 fps - (16, 0)/2560x1920 crop]
+                             1296x972 [43.25 fps - (0, 0)/2592x1944 crop]
+                             1920x1080 [30.62 fps - (348, 434)/1928x1080 crop]
+                             2592x1944 [15.63 fps - (0, 0)/2592x1944 crop]
+ROS: jazzy; domain: 83
+Available cameras
+-----------------
+0 : ov5647 [2592x1944 10-bit GBRG] (/base/axi/pcie@120000/rp1/i2c@88000/ov5647@36)
+    Modes: 'SGBRG10_CSI2P' : 640x480 [62.50 fps - (16, 0)/2560x1920 crop]
+                             1296x972 [43.25 fps - (0, 0)/2592x1944 crop]
+                             1920x1080 [30.62 fps - (348, 434)/1928x1080 crop]
+                             2592x1944 [15.63 fps - (0, 0)/2592x1944 crop]
+[0:43:21.208431109] [6782]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+[0:43:21.211569486] [6785]  INFO RPI pisp.cpp:720 libpisp version v1.5.0 23-11-2026 (12:36:29)
+[0:43:21.231884835] [6785]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file <camera-stack-build>/prefix/share/libcamera/ipa/rpi/pisp/ov5647.json
+[0:43:21.266834702] [6785]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@120000/rp1/i2c@88000/ov5647@36' for pipeline handler rpi/pisp
+[0:43:21.266903702] [6785]  INFO RPI pisp.cpp:1181 Registered camera /base/axi/pcie@120000/rp1/i2c@88000/ov5647@36 to CFE device /dev/media0 and ISP device /dev/media2 using PiSP variant BCM2712_D0
+[0:43:21.271219056] [6785]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format RPBP
+Mode selection for 640:480:12:P(15)
+    SGBRG10_CSI2P,640x480/62.4961 - Score: 1000
+    SGBRG10_CSI2P,1296x972/43.247 - Score: 1287
+    SGBRG10_CSI2P,1920x1080/30.6185 - Score: 1636.67
+    SGBRG10_CSI2P,2592x1944/15.6335 - Score: 1854
+Stream configuration adjusted
+[0:43:21.271661555] [6782]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-YUV420/sYCC (1) 640x480-GBRG_PISP_COMP1/RAW
+[0:43:21.271891943] [6785]  INFO RPI pisp.cpp:1485 Sensor: /base/axi/pcie@120000/rp1/i2c@88000/ov5647@36 - Selected sensor format: 640x480-SGBRG10_1X10/RAW - Selected CFE format: 640x480-PC1g/RAW
+Halting: reached timeout of 2000 milliseconds.
+Короткий захват: 19 кадров YUV420 640×480, запрос 15 FPS. ROS stream не запущен.
+ROS: jazzy; domain: 83
+ROS node: /camera_smoke/camera_node (физическая камера повторно не открывается)
+1800 frames, 1798 matched CameraInfo, 60.02 s, 29.98 FPS, max gap 0.120 s, 640x480 bgr8
+Publisher diagnostics: {'connected': 'true', 'capture_status': 'streaming', 'published_frames': '1965', 'dropped_frames': '0', 'capture_errors': '0', 'last_successful_frame_ros_ns': '1796130884157431612', 'reconnect_attempts': '0', 'requested_fps': '30.0', 'observed_publish_fps': '30.00', 'calibration': 'uncalibrated'}
+SIGINT: launch exited; checking device release.
+ROS: jazzy; domain: 83
+Available cameras
+-----------------
+0 : ov5647 [2592x1944 10-bit GBRG] (/base/axi/pcie@120000/rp1/i2c@88000/ov5647@36)
+    Modes: 'SGBRG10_CSI2P' : 640x480 [62.50 fps - (16, 0)/2560x1920 crop]
+                             1296x972 [43.25 fps - (0, 0)/2592x1944 crop]
+                             1920x1080 [30.62 fps - (348, 434)/1928x1080 crop]
+                             2592x1944 [15.63 fps - (0, 0)/2592x1944 crop]
+[0:44:35.058799066] [7070]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+[0:44:35.062053687] [7073]  INFO RPI pisp.cpp:720 libpisp version v1.5.0 23-11-2026 (12:36:29)
+[0:44:35.082923796] [7073]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file <camera-stack-build>/prefix/share/libcamera/ipa/rpi/pisp/ov5647.json
+[0:44:35.117995014] [7073]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@120000/rp1/i2c@88000/ov5647@36' for pipeline handler rpi/pisp
+[0:44:35.118068736] [7073]  INFO RPI pisp.cpp:1181 Registered camera /base/axi/pcie@120000/rp1/i2c@88000/ov5647@36 to CFE device /dev/media0 and ISP device /dev/media2 using PiSP variant BCM2712_D0
+[0:44:35.122686705] [7073]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format RPBP
+Mode selection for 640:480:12:P(15)
+    SGBRG10_CSI2P,640x480/62.4961 - Score: 1000
+    SGBRG10_CSI2P,1296x972/43.247 - Score: 1287
+    SGBRG10_CSI2P,1920x1080/30.6185 - Score: 1636.67
+    SGBRG10_CSI2P,2592x1944/15.6335 - Score: 1854
+Stream configuration adjusted
+[0:44:35.123121519] [7070]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-YUV420/sYCC (1) 640x480-GBRG_PISP_COMP1/RAW
+[0:44:35.123354759] [7073]  INFO RPI pisp.cpp:1485 Sensor: /base/axi/pcie@120000/rp1/i2c@88000/ov5647@36 - Selected sensor format: 640x480-SGBRG10_1X10/RAW - Selected CFE format: 640x480-PC1g/RAW
+Halting: reached timeout of 2000 milliseconds.
+Короткий захват: 19 кадров YUV420 640×480, запрос 15 FPS. ROS stream не запущен.
+ROS: jazzy; domain: 83
+ROS node: /camera_smoke/camera_node (физическая камера повторно не открывается)
+62 frames, 61 matched CameraInfo, 2.03 s, 30.01 FPS, max gap 0.034 s, 640x480 bgr8
+Publisher diagnostics: {'connected': 'true', 'capture_status': 'streaming', 'published_frames': '134', 'dropped_frames': '0', 'capture_errors': '0', 'last_successful_frame_ros_ns': '1796130897017663947', 'reconnect_attempts': '0', 'requested_fps': '30.0', 'observed_publish_fps': '30.00', 'calibration': 'uncalibrated'}
+SIGTERM: launch exited; checking device release.
+ROS: jazzy; domain: 83
+Available cameras
+-----------------
+0 : ov5647 [2592x1944 10-bit GBRG] (/base/axi/pcie@120000/rp1/i2c@88000/ov5647@36)
+    Modes: 'SGBRG10_CSI2P' : 640x480 [62.50 fps - (16, 0)/2560x1920 crop]
+                             1296x972 [43.25 fps - (0, 0)/2592x1944 crop]
+                             1920x1080 [30.62 fps - (348, 434)/1928x1080 crop]
+                             2592x1944 [15.63 fps - (0, 0)/2592x1944 crop]
+[0:44:48.055239749] [7235]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+[0:44:48.058503593] [7238]  INFO RPI pisp.cpp:720 libpisp version v1.5.0 23-11-2026 (12:36:29)
+[0:44:48.079282576] [7238]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file <camera-stack-build>/prefix/share/libcamera/ipa/rpi/pisp/ov5647.json
+[0:44:48.114563041] [7238]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@120000/rp1/i2c@88000/ov5647@36' for pipeline handler rpi/pisp
+[0:44:48.114633244] [7238]  INFO RPI pisp.cpp:1181 Registered camera /base/axi/pcie@120000/rp1/i2c@88000/ov5647@36 to CFE device /dev/media0 and ISP device /dev/media2 using PiSP variant BCM2712_D0
+[0:44:48.118971066] [7238]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format RPBP
+Mode selection for 640:480:12:P(15)
+    SGBRG10_CSI2P,640x480/62.4961 - Score: 1000
+    SGBRG10_CSI2P,1296x972/43.247 - Score: 1287
+    SGBRG10_CSI2P,1920x1080/30.6185 - Score: 1636.67
+    SGBRG10_CSI2P,2592x1944/15.6335 - Score: 1854
+Stream configuration adjusted
+[0:44:48.119420473] [7235]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-YUV420/sYCC (1) 640x480-GBRG_PISP_COMP1/RAW
+[0:44:48.119645750] [7238]  INFO RPI pisp.cpp:1485 Sensor: /base/axi/pcie@120000/rp1/i2c@88000/ov5647@36 - Selected sensor format: 640x480-SGBRG10_1X10/RAW - Selected CFE format: 640x480-PC1g/RAW
+Halting: reached timeout of 2000 milliseconds.
+Короткий захват: 19 кадров YUV420 640×480, запрос 15 FPS. ROS stream не запущен.
+PASS: hardware smoke completed, including restart.

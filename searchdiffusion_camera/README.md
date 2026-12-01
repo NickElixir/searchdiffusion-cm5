@@ -97,10 +97,31 @@ CSI, а не переустанавливайте библиотеки.
 используется нестандартный стек, задайте его переменные окружения и в новых
 терминалах, из которых запускаете камеру.
 
+### Профиль 30 FPS
+
+Обычный запуск по-прежнему запрашивает 15 FPS. Для 640×480 при 30 FPS
+остановите прежний поток и запустите:
+
+```bash
+./scripts/start_camera.sh --namespace drone1 \
+  --config searchdiffusion_camera/config/camera_30fps.yaml
+```
+
+Проверка фактической частоты во втором терминале на CM5:
+
+```bash
+./scripts/check_camera.sh --namespace drone1 --duration 10 --min-fps 29.5
+```
+
+Проверка завершится с ошибкой, если подписчик получит в среднем меньше 29,5 FPS.
+На проверенном CM5 подписчик получил **29,98 FPS за 60 секунд**.
+Это локальная проверка; она не гарантирует 30 FPS по Wi-Fi.
+
 ## Техническая справка
 
 [Аудит текущего CM5](../docs/camera-audit.md) ·
-[Логи проверки и пример кадра](../docs/camera-smoke/README.md)
+[Логи проверки и пример кадра](../docs/camera-smoke/README.md) ·
+[Профилирование и проверка 30 FPS](../docs/camera-30fps/README.md)
 
 To pass a different YAML file, add `--config searchdiffusion_camera/config/camera.yaml`
 to `start_camera.sh`. `CAMERA_WS` overrides the default workspace `.camera_ws`
@@ -163,6 +184,8 @@ are missing, review the printed APT plan before authorizing. The report
 | `diagnostics` | `diagnostic_msgs/msg/DiagnosticArray` | Reliable, volatile, keep last 1; optional |
 
 One `rpicam-vid` subprocess captures packed I420 (YUV420/sYCC) headlessly.
+`--flush` writes the complete frame to stdout without waiting for a later frame
+to fill the subprocess's stdio buffer.
 One worker drains stdout, timestamps the complete frame with the node ROS
 clock (wall clock with default `use_sim_time: false`) and converts it to
 full-range BGR with Pillow before the executor consumes a **one-slot** buffer.
@@ -189,7 +212,7 @@ for visible opens, not a way to identify all processes from other user accounts.
 | Parameters (restart to change) | Defaults / limits |
 |---|---|
 | `camera_id` | `0`; index from `rpicam-hello --list-cameras` |
-| `width`, `height`, `fps` | `640`, `480`, `15.0` requested; packed PiSP I420 requires width multiple of 128, 128–1920; even height 64–1080; FPS 1–60. Only default geometry/rate validated on hardware. |
+| `width`, `height`, `fps` | `640`, `480`, `15.0` requested; packed PiSP I420 requires width multiple of 128, 128–1920; even height 64–1080; FPS 1–60. Hardware tests use only 640×480, at 15 or 30 FPS. |
 | `encoding`, `frame_id` | `bgr8` only; `camera_optical_frame`, optionally set per device |
 | `image_topic`, `camera_info_topic`, `camera_info_url` | As above; relative topics; empty URL = uncalibrated |
 | `queue_size` | `1`, range 1–16; capture slot stays at 1 |
@@ -248,5 +271,5 @@ a recognizable color target in view and check the saved PNG (unit tests
 independently verify red and blue channel order and full-range conversion).
 Run the smoke on each new device and retain the output and versions report.
 A pass on one CM5 does not validate a fresh install, a second device or
-deployment to all five drones. See the [current device results and PNG](../docs/camera-smoke/README.md);
-the observed subscriber rate was 7.47 FPS with 15 FPS requested.
+deployment to all five drones. See the [original device results and PNG](../docs/camera-smoke/README.md)
+and the [follow-up 30 FPS test](../docs/camera-30fps/README.md).

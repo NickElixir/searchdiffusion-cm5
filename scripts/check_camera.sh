@@ -9,12 +9,12 @@ while (($#)); do
     case "$1" in
         --namespace) (($# >= 2)) || die 'Укажите namespace.'; namespace=$2; shift;;
         --stream) require_stream=1;;
-        --width|--height|--duration|--max-gap|--snapshot|--image-topic|--camera-info-topic)
+        --width|--height|--duration|--max-gap|--min-fps|--snapshot|--image-topic|--camera-info-topic)
             (($# >= 2)) || die "Отсутствует значение $1."
             probe+=("$1" "$2"); require_stream=1; shift;;
         -h|--help)
             printf 'Usage: %s [--namespace drone1] [--stream] [--duration SEC] [--snapshot PATH]\n' "$0"
-            printf 'Stream options: --width N --height N --max-gap SEC --image-topic NAME --camera-info-topic NAME\n'
+            printf 'Stream options: --width N --height N --max-gap SEC --min-fps FPS --image-topic NAME --camera-info-topic NAME\n'
             exit 0;;
         *) die "Неизвестный параметр: $1";;
     esac
@@ -40,7 +40,7 @@ lock_camera
 check_idle
 camera_list || die 'OV5647 не обнаружена. Проверьте kernel journal и подключение при отключённом питании.'
 bytes=$(timeout --kill-after=2s 10s rpicam-vid --nopreview --width 640 --height 480 \
-    --framerate 15 --codec yuv420 --timeout 2000 --output - | wc -c) ||
+    --framerate 15 --codec yuv420 --timeout 2000 --flush --output - | wc -c) ||
     die 'Не удалось выполнить короткий захват.'
 (( bytes >= 2 * 460800 && bytes % 460800 == 0 )) ||
     die "Неверный размер захвата: $bytes байт; ожидались целые YUV420 кадры по 460800 байт."

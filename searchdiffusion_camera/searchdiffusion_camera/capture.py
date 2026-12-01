@@ -42,7 +42,9 @@ def command(config, executable, timeout_ms=0, output="-"):
         executable, "--nopreview", "--camera", str(config.camera_id),
         "--width", str(config.width), "--height", str(config.height),
         "--framerate", str(config.fps), "--codec", "yuv420",
-        "--timeout", str(timeout_ms), "--output", output,
+        # A packed frame can end mid-buffer in rpicam's stdio stream. Flush each
+        # frame so the reader does not receive two completed frames in a burst.
+        "--timeout", str(timeout_ms), "--flush", "--output", output,
     ]
 
 

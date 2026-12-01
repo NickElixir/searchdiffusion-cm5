@@ -14,11 +14,14 @@ from searchdiffusion_camera.config import Config, load_calibration
 
 def test_default_config():
     from pathlib import Path
-    data = yaml.safe_load((Path(__file__).parents[1] / "config/camera.yaml").read_text())
+    directory = Path(__file__).parents[1] / "config"
+    data = yaml.safe_load((directory / "camera.yaml").read_text())
     assert Config(**data["/**"]["ros__parameters"]) == Config()
+    profile = yaml.safe_load((directory / "camera_30fps.yaml").read_text())
+    assert Config(**profile["/**"]["ros__parameters"]) == Config(fps=30.0)
     assert command(Config(), "rpicam-vid") == [
         "rpicam-vid", "--nopreview", "--camera", "0", "--width", "640", "--height", "480",
-        "--framerate", "15.0", "--codec", "yuv420", "--timeout", "0", "--output", "-",
+        "--framerate", "15.0", "--codec", "yuv420", "--timeout", "0", "--flush", "--output", "-",
     ]
 
 

@@ -1,0 +1,28 @@
+Available cameras
+-----------------
+0 : ov5647 [2592x1944 10-bit GBRG] (/base/axi/pcie@120000/rp1/i2c@88000/ov5647@36)
+    Modes: 'SGBRG10_CSI2P' : 640x480 [62.50 fps - (16, 0)/2560x1920 crop]
+                             1296x972 [43.25 fps - (0, 0)/2592x1944 crop]
+                             1920x1080 [30.62 fps - (348, 434)/1928x1080 crop]
+                             2592x1944 [15.63 fps - (0, 0)/2592x1944 crop]
+[INFO] [launch]: All log files can be found below <ros-home>/log/2026-12-01-16-14-51-297522-drone-7111
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [camera_node-1]: process started with pid [7114]
+[camera_node-1] [INFO] [1796130892.015827691] [camera_smoke.camera_node]: CameraInfo is uncalibrated (K[0] == 0)
+[camera_node-1] [0:44:39.299824870] [7129]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+[camera_node-1] [0:44:39.303746471] [7132]  INFO RPI pisp.cpp:720 libpisp version v1.5.0 23-11-2026 (12:36:29)
+[camera_node-1] [0:44:39.327551185] [7132]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file <camera-stack-build>/prefix/share/libcamera/ipa/rpi/pisp/ov5647.json
+[camera_node-1] [0:44:39.367524689] [7132]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@120000/rp1/i2c@88000/ov5647@36' for pipeline handler rpi/pisp
+[camera_node-1] [0:44:39.367612911] [7132]  INFO RPI pisp.cpp:1181 Registered camera /base/axi/pcie@120000/rp1/i2c@88000/ov5647@36 to CFE device /dev/media0 and ISP device /dev/media2 using PiSP variant BCM2712_D0
+[camera_node-1] [0:44:39.372674082] [7132]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format RPBP
+[camera_node-1] Mode selection for 640:480:12:P(30)
+[camera_node-1]     SGBRG10_CSI2P,640x480/62.4961 - Score: 1000
+[camera_node-1]     SGBRG10_CSI2P,1296x972/43.247 - Score: 1287
+[camera_node-1]     SGBRG10_CSI2P,1920x1080/30.6185 - Score: 1636.67
+[camera_node-1]     SGBRG10_CSI2P,2592x1944/15.6335 - Score: 30586.9
+[camera_node-1] Stream configuration adjusted
+[camera_node-1] [0:44:39.373202062] [7129]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x480-YUV420/sYCC (1) 640x480-GBRG_PISP_COMP1/RAW
+[camera_node-1] [0:44:39.373498450] [7132]  INFO RPI pisp.cpp:1485 Sensor: /base/axi/pcie@120000/rp1/i2c@88000/ov5647@36 - Selected sensor format: 640x480-SGBRG10_1X10/RAW - Selected CFE format: 640x480-PC1g/RAW
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [camera_node-1]: sending signal 'SIGINT' to process[camera_node-1]
+[INFO] [camera_node-1]: process has finished cleanly [pid 7114]

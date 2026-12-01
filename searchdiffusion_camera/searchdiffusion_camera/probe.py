@@ -87,10 +87,13 @@ def main():
     parser.add_argument("--height", type=int, default=480)
     parser.add_argument("--duration", type=float, default=2)
     parser.add_argument("--max-gap", type=float, default=1)
+    parser.add_argument("--min-fps", type=float, default=0, help="Fail below this received frame rate")
     parser.add_argument("--snapshot", help="Write the first received ROS Image (PNG or JPEG)")
     args = parser.parse_args()
     if not all(math.isfinite(x) and x > 0 for x in (args.duration, args.max_gap)):
         parser.error("duration and max-gap must be positive and finite")
+    if not math.isfinite(args.min_fps) or args.min_fps < 0:
+        parser.error("min-fps must be nonnegative and finite")
     rclpy.init(args=[])
     probe = None
     try:
@@ -111,11 +114,14 @@ def main():
             if elapsed >= args.duration:
                 if probe.pairs < 2:
                     raise ValueError("No consistent Image / CameraInfo pairs (stamp, frame_id, size)")
+                fps = (probe.count - 1) / elapsed
                 print(f"{probe.count} frames, {probe.pairs} matched CameraInfo, "
-                      f"{elapsed:.2f} s, {(probe.count - 1) / elapsed:.2f} FPS, "
+                      f"{elapsed:.2f} s, {fps:.2f} FPS, "
                       f"max gap {probe.max_gap:.3f} s, {args.width}x{args.height} bgr8")
                 if probe.diagnostic:
                     print(f"Publisher diagnostics: {probe.diagnostic}")
+                if fps < args.min_fps:
+                    raise ValueError(f"Received {fps:.2f} FPS; expected at least {args.min_fps:g} FPS")
                 return 0
         return 1
     except (ValueError, OSError) as exc:

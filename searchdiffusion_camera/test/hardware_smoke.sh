@@ -8,6 +8,9 @@ out=$(mkdir -p -- "${1:-$root/results/camera-smoke}" && realpath -- "${1:-$root/
 exec > >(tee "$out/hardware-smoke.txt") 2>&1
 export ROS_DOMAIN_ID=${CAMERA_SMOKE_DOMAIN_ID:-78}
 export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+config=()
+if [[ -n ${CAMERA_SMOKE_CONFIG:-} ]]; then config=(--config "$CAMERA_SMOKE_CONFIG"); fi
+min_fps=${CAMERA_SMOKE_MIN_FPS:-0}
 pid=
 stop_camera() {
     local signal=${1:-TERM}
@@ -25,7 +28,7 @@ trap 'exit 143' TERM
 start_camera() {
     # Give a background launch the default SIGINT disposition.
     /usr/bin/python3 -c 'import os, signal, sys; signal.signal(signal.SIGINT, signal.SIG_DFL); os.execv(sys.argv[1], sys.argv[1:])' \
-        "$root/scripts/start_camera.sh" --namespace camera_smoke > "$out/$1.txt" 2>&1 &
+        "$root/scripts/start_camera.sh" --namespace camera_smoke "${config[@]}" > "$out/$1.txt" 2>&1 &
     pid=$!
 }
 wait_for_node() {
@@ -47,13 +50,13 @@ date -Is
 start_camera launch-first
 # Allow discovery to start before launching the subscriber; a failed test must not be masked.
 sleep 2
-"$root/scripts/check_camera.sh" --namespace camera_smoke --duration 60 --snapshot "$out/frame.png"
+"$root/scripts/check_camera.sh" --namespace camera_smoke --duration 60 --min-fps "$min_fps" --snapshot "$out/frame.png"
 stop_camera INT
 printf 'SIGINT: launch exited; checking device release.\n'
 verify_released
 start_camera launch-restart
 sleep 2
-wait_for_node --duration 2
+wait_for_node --duration 2 --min-fps "$min_fps"
 stop_camera TERM
 printf 'SIGTERM: launch exited; checking device release.\n'
 verify_released

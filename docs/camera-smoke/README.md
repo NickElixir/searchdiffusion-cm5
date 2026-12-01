@@ -1,5 +1,8 @@
 # CM5 acceptance artifacts
 
+This is the original 15 FPS test, before the stdout flush fix. See the
+[follow-up performance test](../camera-30fps/README.md) for updated results.
+
 These are from the physical OV5647 test after the operator reconnected the
 sensor. `frame.png` is the first frame accepted by the ROS Image subscriber,
 not a direct libcamera still. The scene was visually inspected for gross

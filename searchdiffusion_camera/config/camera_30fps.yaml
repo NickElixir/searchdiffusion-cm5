@@ -1,0 +1,4 @@
+# Other parameters use the node defaults, including 640x480 and bgr8.
+/**:
+  ros__parameters:
+    fps: 30.0
