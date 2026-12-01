@@ -1,39 +1,114 @@
 # searchdiffusion_camera
 
-Headless ROS 2 camera publisher for a Raspberry Pi Compute Module 5 (aarch64),
-OV5647 over CSI, Ubuntu Server 24.04 and ROS 2 Jazzy. This is not a generic
-Raspberry Pi 5 or USB camera driver. The existing CM5 uses `ov5647,cam0`;
-confirm the carrier model, PCB revision and the connector against its manual on
-each new device. See the [pre-change audit](../docs/camera-audit.md).
+Публикует изображения с CSI-камеры OV5647 в ROS 2. Рассчитан на Raspberry Pi
+**Compute Module 5**, Ubuntu Server 24.04 ARM64 и ROS 2 Jazzy. Не предназначен
+для обычной Raspberry Pi 5 или USB-камер. ML-зависимостей нет.
 
-## Install and run
+## Быстрая установка
 
-On a new device: boot Ubuntu Server 24.04 ARM64, install
-[`ros-jazzy-ros-base` from the official ROS apt repo](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html),
-and confirm the SSH user has access to the CSI media/video nodes (`video` group
-on the tested device). Clone/copy this repository and run from its root:
+Все команды выполняйте **на CM5 по SSH**, от обычного пользователя.
+**Камеру подключайте только при полностью отключённом питании.**
+
+### 1. Откройте репозиторий на CM5
+
+Если он уже скопирован на CM5, перейдите в каталог, где лежит
+`scripts/setup_camera.sh`. Для новой копии:
 
 ```bash
-# If the tested Raspberry Pi camera stack is already on PATH:
+git clone --branch feature/searchdiffusion-camera \
+  git@github.com:NickElixir/searchdiffusion-cm5.git
+cd searchdiffusion-cm5
+```
+
+Репозиторий закрытый: для клонирования CM5 нужен доступ к нему через GitHub SSH.
+Если доступа с CM5 нет, клонируйте на рабочей станции и скопируйте каталог на CM5.
+
+### 2. Выберите один вариант установки
+
+**А. На CM5 уже есть рабочий стек камеры.** Если `rpicam-vid` и `rpicam-hello`
+доступны в `PATH`, просто выполните:
+
+```bash
 ./scripts/setup_camera.sh --check
 ./scripts/setup_camera.sh
+```
+
+На проверенном дроне программы находятся **в отдельном каталоге**, не в
+стандартном `PATH`. Если `--check` на нём пишет, что `rpicam` не найден,
+сначала задайте окружение существующей сборки:
+
+```bash
+camera_builds=("$HOME"/projects/ov5647-source-build-*/prefix/bin/rpicam-vid)
+printf '%s\n' "${camera_builds[@]}"
+```
+
+Если команда показала ровно один существующий файл, выполните в том же терминале:
+
+```bash
+build=${camera_builds[0]%/prefix/bin/rpicam-vid}
+export CAMERA_STACK_PREFIX="$build/prefix"
+export CAMERA_STACK_PRIVATE_LIBS="$build/boost-private/usr/lib/aarch64-linux-gnu:$build/exif-private/usr/lib/aarch64-linux-gnu"
+./scripts/setup_camera.sh --check
+./scripts/setup_camera.sh
+```
+
+Если сборок несколько, укажите путь к нужной вручную. Не запускайте сборку нового
+стека только потому, что рабочий стек не добавлен в `PATH`.
+
+**Б. Новый идентичный CM5 без стека камеры.** Сначала установите
+[ROS 2 Jazzy (`ros-jazzy-ros-base`)](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html).
+Проверьте порт CSI и конфигурацию носителя по его документации; подготовка
+не меняет boot-конфигурацию или права пользователя. На проверенном устройстве
+нужен доступ к `/dev/media*` и `/dev/video*` через группу `video`.
+
+```bash
+./scripts/setup_camera.sh --dry-run --build-stack
+./scripts/setup_camera.sh --build-stack
+```
+
+Первая команда только показывает план. Вторая запросит подтверждение перед
+установкой зависимостей и сборкой стека. Этот путь **ещё не проверен на чистом устройстве**.
+
+### 3. Убедитесь, что установка завершилась
+
+Успешный setup покажет `Короткий захват` с ненулевым числом кадров и путь к
+отчёту `.camera_ws/versions.txt` (при стандартном `CAMERA_WS`).
+Если `--check` сообщает **только** о недостающих зависимостях, обычный setup
+предложит их установить. Если появляется `No cameras available!` или
+`OV5647 не обнаружена`, проверьте шлейф при отключённом питании и конфигурацию
+CSI, а не переустанавливайте библиотеки.
+
+**На этом установка закончена.** Если нужно сразу убедиться, что кадры идут
+через ROS, запустите в одном терминале:
+
+```bash
 ./scripts/start_camera.sh --namespace drone1
 ```
 
-In another terminal on the CM5:
+Во втором терминале на том же CM5, из каталога репозитория:
 
 ```bash
 ./scripts/check_camera.sh --namespace drone1 --stream --duration 3 \
   --snapshot results/camera-check/frame.png
 ```
 
-To pass a different YAML file: `./scripts/start_camera.sh --namespace drone1
---config searchdiffusion_camera/config/camera.yaml`. `CAMERA_WS` overrides the
-default workspace `.camera_ws` (use an absolute path). Each new CM5 should
-have its own namespace, config and calibration. This package does not configure
-DDS networking, compression, viewing/GUI, rosbag, or inference.
+Ожидаемый результат: число полученных кадров, фактическая частота и PNG по
+указанному пути. Остановите поток через `Ctrl+C` в первом терминале. Если
+используется нестандартный стек, задайте его переменные окружения и в новых
+терминалах, из которых запускаете камеру.
 
-### Camera stack on a new CM5
+## Техническая справка
+
+[Аудит текущего CM5](../docs/camera-audit.md) ·
+[Логи проверки и пример кадра](../docs/camera-smoke/README.md)
+
+To pass a different YAML file, add `--config searchdiffusion_camera/config/camera.yaml`
+to `start_camera.sh`. `CAMERA_WS` overrides the default workspace `.camera_ws`
+(use an absolute path). Each CM5 should have its own namespace, config and
+calibration. This package does not configure DDS networking, compression,
+viewing/GUI, rosbag, or inference.
+
+### Camera stack and dependencies
 
 Do not install Ubuntu's generic libcamera packages on the assumption they
 support this PiSP pipeline. Configure the correct carrier port first. On the
@@ -44,24 +119,18 @@ needs changing, save a dated copy, edit a separate copy, review `diff -u`,
 then apply the reviewed change with explicit approval and reboot manually.
 Power the device down and disconnect power before attaching/reseating CSI.
 
-If reusing a user-installed source stack, set these in **each** terminal that
-runs the scripts (use the actual install path; private libs are optional):
+For a user-installed source stack outside the default prefix, set these in
+each terminal that runs the scripts (private libs are optional):
 
 ```bash
 export CAMERA_STACK_PREFIX=/absolute/path/to/prefix
 export CAMERA_STACK_PRIVATE_LIBS=/absolute/path/to/private/lib:/another/private/lib
 ```
 
-If no usable stack is installed, an **opt-in** route builds the pinned Raspberry
-Pi source archives (SHA-256 checked, using [Raspberry Pi's GitHub org](https://github.com/raspberrypi))
-in a private prefix, preserving system libcamera. For this route unset
-`CAMERA_STACK_PRIVATE_LIBS`, and leave `CAMERA_STACK_PREFIX` unset or point it
-at a new absolute location. The complete fresh path is **not hardware validated**:
-
-```bash
-./scripts/setup_camera.sh --dry-run --build-stack
-./scripts/setup_camera.sh --build-stack
-```
+The opt-in `--build-stack` option builds pinned
+[Raspberry Pi source archives](https://github.com/raspberrypi) with SHA-256
+checks in a separate prefix. For this route unset `CAMERA_STACK_PRIVATE_LIBS`
+and leave `CAMERA_STACK_PREFIX` unset or point it at a new absolute location.
 
 Default prefix: `$HOME/.local/opt/searchdiffusion-camera-stack`. The builds
 are sequential (`-j 1`); only libpisp 1.5.0, libcamera 0.7.1
