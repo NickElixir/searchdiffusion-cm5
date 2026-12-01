@@ -9,7 +9,7 @@ import sys
 import time
 
 
-def main(argv):
+def main(argv, deadline_seconds=125):
     # Camera capture starts a new session. Become its adopter if the watchdog
     # kills the camera node before the camera's own cleanup can run.
     if ctypes.CDLL(None, use_errno=True).prctl(36, 1, 0, 0, 0) != 0:
@@ -20,9 +20,11 @@ def main(argv):
     guard = subprocess.Popen(argv)
     if pending:
         guard.terminate()
-    deadline = time.monotonic() + 125
+    deadline = time.monotonic() + deadline_seconds
+    timed_out = False
     while guard.poll() is None:
-        if pending or time.monotonic() >= deadline:
+        timed_out = time.monotonic() >= deadline
+        if pending or timed_out:
             guard.terminate()
             try:
                 guard.wait(timeout=10)
@@ -34,25 +36,34 @@ def main(argv):
     children_path = Path(f"/proc/{os.getpid()}/task/{os.getpid()}/children")
     leaked = set()
     for signo in (signal.SIGTERM, signal.SIGKILL):
-        children = [int(pid) for pid in children_path.read_text().split()]
-        leaked.update(children)
-        for pid in children:
-            try:
-                os.kill(pid, signo)  # unreaped children cannot have their PID reused
-            except ProcessLookupError:
-                pass
         until = time.monotonic() + 1
+        signalled = set()
         while time.monotonic() < until:
+            children = {int(pid) for pid in children_path.read_text().split()}
+            if not children:
+                break
+            leaked.update(children)
+            for pid in children - signalled:
+                try:
+                    os.kill(pid, signo)  # unreaped children cannot have their PID reused
+                except ProcessLookupError:
+                    pass
+            signalled.update(children)
             try:
-                os.waitpid(-1, os.WNOHANG)
+                while (reaped := os.waitpid(-1, os.WNOHANG)[0]) != 0:
+                    signalled.discard(reaped)
             except ChildProcessError:
                 break
             time.sleep(.03)
-    if leaked or pending:
-        print(f"STOP: adopted descendants={sorted(leaked)}, signals={pending}", file=sys.stderr)
+    remaining = children_path.read_text().split()
+    if leaked or remaining or pending or timed_out:
+        print(f"STOP: adopted descendants={sorted(leaked)}, remaining={remaining}, "
+              f"signals={pending}, timeout={timed_out}", file=sys.stderr)
         return 2
     return guard.returncode
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1:]))
+    args = sys.argv[1:]
+    long_window = args[:1] == ["--sustained"]
+    raise SystemExit(main(args[1:] if long_window else args, 365 if long_window else 125))

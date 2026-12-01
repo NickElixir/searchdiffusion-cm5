@@ -10,7 +10,18 @@ This file did not exist; created. Never overwrites. Raw run evidence is **not** 
 
 ---
 
-## Current status
+## Closed roadmap — F9 final readiness (D008)
+
+| Stage | Evidence / milestone |
+|---|---|
+| F9.1 | Complete: matched 320/2 BGR, replay and live measurements; historical frame counters reconciled. Live `publish()` call duration is unavailable. |
+| F9.2 | Provisional 15 FPS selected: 11.45 processed FPS, reduced frame age and camera CPU. 15 FPS validated in one 20 s window; 30 FPS has separate historical 300 s evidence. |
+| F9.3 | Complete: matched FP32 320/416/640 speed, COCO/HOTS comparisons and rechecked 13/692. 320 selected. |
+| F9.4 | Accepted and closed: B2 FP32 320/2 + camera 15 FPS frozen as [Fast Detector Candidate v1](FAST_DETECTOR_FINAL_READINESS.md); CM5 remains with YOLOE Detection-only. |
+
+Target-container object quality is a later validation. Cascade Integration requires a separate decision and is not started. See [§35](FAST_DETECTOR_OPTIMIZATION_SPEC.md#35-f9--финальная-конфигурация-и-приёмка).
+
+## Status before the B2 continuation (historical)
 
 | Stage | Status | Note |
 |---|---|---|
@@ -27,7 +38,7 @@ This file did not exist; created. Never overwrites. Raw run evidence is **not** 
 | Y2 / Y4 | CONDITIONAL | Evidence and separate approval required for training, distillation or structural pruning |
 | Container work | STOPPED | Archived I-BADAS and Household Tote Evaluation; excluded from the onboard decision gate per [D005](FAST_DETECTOR_DECISIONS.md#d005--onboard-office-object-scope-and-yolo26n-priority) |
 
-## Active roadmap (D007)
+## Previous roadmap (D007, historical)
 
 1. Start from the verified B2 NCNN FP32 320/2 baseline. Preserve the completed B0/B1/B2 checks and do not rerun without a documented technical reason.
 2. Verify B2 post-NMS quality on shared classes and measure target overhead office-object quality and additional Objects365 coverage on frozen annotations.

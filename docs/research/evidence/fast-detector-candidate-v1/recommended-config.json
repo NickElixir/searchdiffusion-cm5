@@ -1,0 +1,77 @@
+{
+  "candidate": "Fast Detector Candidate v1",
+  "status": "f9_accepted_pending_target_scene_validation",
+  "model": {
+    "id": "B2",
+    "architecture": "YOLO26n Objects365, reduced one-to-many head",
+    "precision": "FP32",
+    "param": "results/fast-detector-cm5-b0-b2-ncnn320-20261201-01/B2/model.ncnn.param",
+    "param_sha256": "6f33f023ace3de8b8adf5c2afbb5bdaf4e147bb4cca5ce77917a770de075c3f3",
+    "bin": "results/fast-detector-cm5-b0-b2-ncnn320-20261201-01/B2/model.ncnn.bin",
+    "bin_sha256": "5bc43ac93aa501b78a22c5092d1f804d8ed7f1f374fb8b2abd1fe44d0ba3997b",
+    "mapping": "results/fast-detector-cm5-b0-b2-ncnn320-20261201-01/class_mapping.json",
+    "mapping_sha256": "e7bb6c435725340814852d7722cb535002f199d537ce5076a8f73ebc1c93c4ff",
+    "physical_classes": 59,
+    "semantic_categories": 58
+  },
+  "runtime": {
+    "backend": "NCNN",
+    "version": "1.0.20260526",
+    "device": "CM5 CPU",
+    "num_threads": 2,
+    "OMP_NUM_THREADS": 2,
+    "OPENBLAS_NUM_THREADS": 1,
+    "use_vulkan_compute": false,
+    "use_fp16_storage": false,
+    "use_fp16_packed": false,
+    "use_fp16_arithmetic": false,
+    "use_int8_inference": false
+  },
+  "camera": {
+    "sensor": "OV5647",
+    "profile": "searchdiffusion_camera/config/camera.yaml",
+    "profile_sha256": "884cd82ad2351b195445eb5ea2b1865b0ea3c9fbb59dfaaf39a53ec737b632b8",
+    "fps": 15,
+    "topic": "camera/image_raw",
+    "message": "sensor_msgs/msg/Image",
+    "width": 640,
+    "height": 480,
+    "encoding": "bgr8",
+    "step": 1920,
+    "frame_id": "camera_optical_frame",
+    "qos": {"reliability": "best_effort", "durability": "volatile", "history": "keep_last", "depth": 1},
+    "pending_frames": 1,
+    "policy": "latest_frame"
+  },
+  "tensor": {
+    "input": "in0",
+    "input_shape": [3, 320, 320],
+    "preprocessing": "Pillow raw BGR with memoryview, RGB bilinear letterbox pad 114, normalized FP32 CHW",
+    "output": "out0",
+    "output_shape": [63, 2100],
+    "output_layout": "4 xywh channels in model pixels and 59 class probabilities"
+  },
+  "postprocessing": {
+    "confidence_threshold": 0.25,
+    "nms_iou_threshold": 0.70,
+    "class_aware": true,
+    "top_k": 300,
+    "contract": "source-image xyxy and center, confidence, physical and canonical class identities, B0 reference class index, model ID, source header and dimensions",
+    "detection_publish_topic": null,
+    "visualization": false
+  },
+  "validation": {
+    "live_15_window_s": 20,
+    "live_15_processed_fps": 11.45,
+    "live_15_pipeline_p95_ms": 88.707,
+    "live_15_frame_age_p95_ms": 169.619,
+    "historical_live_30_window_s": 300,
+    "historical_live_30_processed_fps": 9.92,
+    "coco_common21_map50_95": 0.12577400885814094,
+    "hots_common_map50_95": 0.7073194490834905,
+    "hots_extra_map50_95": 0.19950711598677068,
+    "target_scene_quality": "pending",
+    "long_run_15fps": "not measured",
+    "concurrent_b2_yoloe_load": "not measured"
+  }
+}

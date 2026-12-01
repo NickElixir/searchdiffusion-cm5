@@ -1,0 +1,71 @@
+{
+  "30fps-t2": {
+    "mode": "live",
+    "requested_fps": 30,
+    "seconds": 300.0,
+    "publisher": {
+      "published": 8949,
+      "seconds": 298.993891479,
+      "input_fps": 29.93037735899209,
+      "count_basis": "camera diagnostic counter delta, bounded by diagnostic callback times",
+      "sub_received_in_diagnostics_span": 3738,
+      "published_minus_sub_received_estimate": 5211,
+      "capture_drop_counter_delta": 28,
+      "capture_errors": 0,
+      "reconnect_attempts": 0,
+      "publish_call_ms": null
+    },
+    "subscriber_callback_fps": 12.5,
+    "processed_fps": 9.92,
+    "processed_in_window": 2976,
+    "received_in_window": 3750,
+    "received_cohort_processed": 2975,
+    "received_cohort_replaced": 774,
+    "received_cohort_completed_after_window": 1,
+    "received_cohort_unresolved_at_window_end": 1,
+    "processed_from_before_window": 1,
+    "replacement_of_pre_window_frame": 1,
+    "detector_cpu_pct_one_core": 186.08731931455708,
+    "detector_peak_rss_kib": 135760,
+    "source_identity": {
+      "received_headers": 3795,
+      "matching_processed_headers": 3009,
+      "frame_id": "camera_optical_frame"
+    },
+    "detection_count": 0,
+    "processes": null,
+    "timing_ms": {
+      "preprocess_ms": null,
+      "inference_ms": {
+        "p50": 89.16739100000001,
+        "p95": 95.75740225
+      },
+      "postprocess_ms": null,
+      "pipeline_ms": {
+        "p50": 99.98719249999999,
+        "p95": 106.29228025
+      },
+      "frame_age_ms": {
+        "p50": 143.23510199999998,
+        "p95": 204.265672
+      },
+      "receipt_to_done_ms": {
+        "p50": 101.690418,
+        "p95": 109.8022285
+      },
+      "callback_body_ms": null,
+      "visualization_ms": null,
+      "detection_publish_ms": null
+    },
+    "watchdog_samples": 5418,
+    "throttle_decisions": [
+      "ALLOW_NO_REPORTED_BITS"
+    ],
+    "temp_preflight_c": 50.15,
+    "temp_peak_c": 63.9,
+    "cpu0_frequency_khz_range": [
+      1500000,
+      2400000
+    ]
+  }
+}

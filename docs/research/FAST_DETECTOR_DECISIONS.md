@@ -71,3 +71,11 @@ The user approved trying the proposed 58-semantic-category / 59-channel profile 
 ## D007 — B2 Fast Detector Optimization Continuation
 
 The user replaced the initial Goal. Continue from the verified [B2 NCNN FP32 320/2 export and CM5 pair](FAST_DETECTOR_CM5_B2_NCNN.md) as the primary candidate. B0 and A0 remain references. Preserve earlier evidence; do not rerun completed checks without a documented technical reason. [§34](FAST_DETECTOR_OPTIMIZATION_SPEC.md#34-continuation-baseline-and-execution-order) defines remaining work. This is candidate prioritization, not deployment acceptance or permission to train. D005 onboard/planner responsibilities remain in force.
+
+## D008 — Fast Detector final readiness and resource handoff
+
+The user accepted the [B2 continuation evidence](FAST_DETECTOR_B2_CONTINUATION.md) and selected B2 NCNN FP32 as the primary Fast Detector. Approximately 10 processed ROS FPS is sufficient for provisional readiness; 25–30 FPS is a research target. The low recall of some small classes is recorded but is not a gate. Reject full/selective INT8 and stop INT8 exploration; exclude 256 px and preserve the vocabulary and reference artifacts. Follow [§35](FAST_DETECTOR_OPTIMIZATION_SPEC.md#35-f9--финальная-конфигурация-и-приёмка). Evaluate remaining target scenes later; pass CM5 to YOLOE after F9, with Cascade Integration subject to separate approval.
+
+**F9 outcome:** adopt 320×320 / 2 threads / OV5647 `camera.yaml` 15 FPS provisionally. The matched short live pair gave 11.45 vs 9.75 processed FPS, lower p95 frame age and about 0.54 core less camera/capture CPU. Longer validation exists only for 30 FPS. Keep the 416 FP32 export as a research comparison rather than a second deployment profile. [Readiness and evidence](FAST_DETECTOR_FINAL_READINESS.md); CM5 released for YOLOE, standalone Fast Detector work closed.
+
+**F9 acceptance:** the user fixed this configuration as **Fast Detector Candidate v1**. The independent reviewer passed candidate selection and CM5 release, with partial evidence for 15 FPS endurance. No blocking findings for F9 closure. Long-run 15 FPS stability, acceptance on real objects inside containers, and concurrent B2/YOLOE load remain unverified.

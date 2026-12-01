@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Storage box",
+    "spec_v2_index": 20,
+    "disposition": "infrastructure_excluded"
+  },
+  {
+    "name": "Barrel/bucket",
+    "spec_v2_index": 48,
+    "disposition": "infrastructure_excluded"
+  },
+  {
+    "name": "Basket",
+    "spec_v2_index": 52,
+    "disposition": "infrastructure_excluded"
+  },
+  {
+    "name": "Stuffed Toy",
+    "spec_v2_index": 70,
+    "disposition": "unsupported"
+  },
+  {
+    "name": "Other Balls",
+    "spec_v2_index": 156,
+    "disposition": "unsupported"
+  },
+  {
+    "name": "Wallet/Purse",
+    "spec_v2_index": 238,
+    "disposition": "unsupported"
+  },
+  {
+    "name": "Flask",
+    "spec_v2_index": 290,
+    "disposition": "unsupported"
+  }
+]

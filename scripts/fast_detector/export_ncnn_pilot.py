@@ -193,7 +193,7 @@ if __name__ == "__main__":
     parser.add_argument("--variant", choices=("A0", "B0", "B2"), required=True)
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--input", type=Path, required=True)
-    parser.add_argument("--size", type=int, choices=(320, 416, 640), required=True)
+    parser.add_argument("--size", type=int, choices=(256, 288, 320, 416, 640), required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--backend", choices=("ncnn", "onnx"), default="ncnn")
     parser.add_argument("--mapping", type=Path)

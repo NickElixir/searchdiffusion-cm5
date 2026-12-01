@@ -1,0 +1,459 @@
+{
+  "01-standalone-30fps-t2": {
+    "mode": "standalone",
+    "requested_fps": 30,
+    "seconds": 20.0,
+    "publisher": {
+      "direct_inputs": 295,
+      "input_fps": 14.75,
+      "publish_call_ms": null
+    },
+    "subscriber_callback_fps": null,
+    "processed_fps": 14.7,
+    "processed_in_window": 294,
+    "received_in_window": null,
+    "received_cohort_processed": null,
+    "received_cohort_replaced": null,
+    "received_cohort_completed_after_window": null,
+    "received_cohort_unresolved_at_window_end": null,
+    "processed_from_before_window": null,
+    "replacement_of_pre_window_frame": null,
+    "detector_cpu_pct_one_core": 189.02876176730132,
+    "detector_peak_rss_kib": 122620,
+    "source_identity": null,
+    "detection_count": 307,
+    "processes": [
+      {
+        "role": "detector",
+        "name": "python",
+        "peak_rss_kib": 123108,
+        "cpu_pct_one_core": 189.09686930369548
+      }
+    ],
+    "timing_ms": {
+      "preprocess_ms": {
+        "p50": 4.553003,
+        "p95": 4.6367471
+      },
+      "inference_ms": {
+        "p50": 61.676359500000004,
+        "p95": 63.645820199999996
+      },
+      "postprocess_ms": {
+        "p50": 1.3087905,
+        "p95": 1.5362794499999999
+      },
+      "pipeline_ms": {
+        "p50": 67.500647,
+        "p95": 69.62962275
+      },
+      "frame_age_ms": {
+        "p50": 67.511436,
+        "p95": 69.6403419
+      },
+      "receipt_to_done_ms": {
+        "p50": 67.509907,
+        "p95": 69.63886965
+      },
+      "callback_body_ms": null,
+      "visualization_ms": null,
+      "detection_publish_ms": null
+    },
+    "watchdog_samples": 449,
+    "throttle_decisions": [
+      "ALLOW_NO_REPORTED_BITS"
+    ],
+    "temp_preflight_c": 57.3,
+    "temp_peak_c": 65.55,
+    "cpu0_frequency_khz_range": [
+      1500000,
+      2400000
+    ]
+  },
+  "02-replay-30fps-t2": {
+    "mode": "replay",
+    "requested_fps": 30,
+    "seconds": 20.0,
+    "publisher": {
+      "published": 600,
+      "seconds": 20.0,
+      "input_fps": 30.0,
+      "publish_call_ms": {
+        "p50": 3.6404750000000003,
+        "p95": 8.223049749999996
+      },
+      "published_cohort_without_observed_callback": 306,
+      "missed_pacing_slots": 0
+    },
+    "subscriber_callback_fps": 14.65,
+    "processed_fps": 12.8,
+    "processed_in_window": 256,
+    "received_in_window": 293,
+    "received_cohort_processed": 254,
+    "received_cohort_replaced": 38,
+    "received_cohort_completed_after_window": 1,
+    "received_cohort_unresolved_at_window_end": 1,
+    "processed_from_before_window": 2,
+    "replacement_of_pre_window_frame": 0,
+    "detector_cpu_pct_one_core": 190.70190546443303,
+    "detector_peak_rss_kib": 127712,
+    "source_identity": {
+      "received_headers": 346,
+      "matching_processed_headers": 299,
+      "frame_id": "camera_optical_frame"
+    },
+    "detection_count": 268,
+    "processes": [
+      {
+        "role": "detector",
+        "name": "python",
+        "peak_rss_kib": 128596,
+        "cpu_pct_one_core": 190.68566108479328
+      },
+      {
+        "role": "publisher",
+        "name": "python",
+        "peak_rss_kib": 113740,
+        "cpu_pct_one_core": 13.145564578060453
+      }
+    ],
+    "timing_ms": {
+      "preprocess_ms": {
+        "p50": 4.91658,
+        "p95": 6.55294975
+      },
+      "inference_ms": {
+        "p50": 68.96942999999999,
+        "p95": 73.80590225
+      },
+      "postprocess_ms": {
+        "p50": 2.924575,
+        "p95": 3.22752025
+      },
+      "pipeline_ms": {
+        "p50": 76.9818895,
+        "p95": 80.74980825
+      },
+      "frame_age_ms": {
+        "p50": 93.6329015,
+        "p95": 116.7801975
+      },
+      "receipt_to_done_ms": {
+        "p50": 78.391199,
+        "p95": 82.2091855
+      },
+      "callback_body_ms": {
+        "p50": 0.015815,
+        "p95": 0.02956019999999999
+      },
+      "visualization_ms": null,
+      "detection_publish_ms": null
+    },
+    "watchdog_samples": 518,
+    "throttle_decisions": [
+      "ALLOW_NO_REPORTED_BITS"
+    ],
+    "temp_preflight_c": 60.05,
+    "temp_peak_c": 68.3,
+    "cpu0_frequency_khz_range": [
+      1500000,
+      2400000
+    ]
+  },
+  "03-live-30fps-t2": {
+    "mode": "live",
+    "requested_fps": 30,
+    "seconds": 20.0,
+    "publisher": {
+      "published": 568,
+      "seconds": 18.98891357,
+      "input_fps": 29.91219049505632,
+      "count_basis": "camera diagnostic counter delta, bounded by diagnostic callback times",
+      "sub_received_in_diagnostics_span": 227,
+      "published_minus_sub_received_estimate": 341,
+      "capture_drop_counter_delta": 2,
+      "capture_errors": 0,
+      "reconnect_attempts": 0,
+      "publish_call_ms": null,
+      "source_diagnostic_seconds": 18.994071257,
+      "input_fps_source_diagnostic_clock": 29.904068080752907,
+      "diagnostic_callback_age_ms": {
+        "p50": 39.892056999999994,
+        "p95": 78.57308040000001
+      }
+    },
+    "subscriber_callback_fps": 11.85,
+    "processed_fps": 9.75,
+    "processed_in_window": 195,
+    "received_in_window": 237,
+    "received_cohort_processed": 194,
+    "received_cohort_replaced": 42,
+    "received_cohort_completed_after_window": 1,
+    "received_cohort_unresolved_at_window_end": 1,
+    "processed_from_before_window": 1,
+    "replacement_of_pre_window_frame": 0,
+    "detector_cpu_pct_one_core": 185.76984071140825,
+    "detector_peak_rss_kib": 128728,
+    "source_identity": {
+      "received_headers": 273,
+      "matching_processed_headers": 227,
+      "frame_id": "camera_optical_frame"
+    },
+    "detection_count": 4,
+    "processes": [
+      {
+        "role": "detector",
+        "name": "python",
+        "peak_rss_kib": 129280,
+        "cpu_pct_one_core": 185.8141311839469
+      },
+      {
+        "role": "publisher",
+        "name": "camera_node",
+        "peak_rss_kib": 81868,
+        "cpu_pct_one_core": 61.85483840325369
+      },
+      {
+        "role": "capture",
+        "name": "rpicam-vid",
+        "peak_rss_kib": 32164,
+        "cpu_pct_one_core": 38.19124405043508
+      }
+    ],
+    "timing_ms": {
+      "preprocess_ms": {
+        "p50": 6.973108,
+        "p95": 9.9167767
+      },
+      "inference_ms": {
+        "p50": 90.424931,
+        "p95": 96.869177
+      },
+      "postprocess_ms": {
+        "p50": 3.654463,
+        "p95": 6.593563099999995
+      },
+      "pipeline_ms": {
+        "p50": 101.115327,
+        "p95": 107.79532780000001
+      },
+      "frame_age_ms": {
+        "p50": 137.979242,
+        "p95": 204.7858876
+      },
+      "receipt_to_done_ms": {
+        "p50": 102.72851,
+        "p95": 110.30632529999998
+      },
+      "callback_body_ms": {
+        "p50": 0.02213,
+        "p95": 0.06252319999999999
+      },
+      "visualization_ms": null,
+      "detection_publish_ms": null
+    },
+    "watchdog_samples": 459,
+    "throttle_decisions": [
+      "ALLOW_NO_REPORTED_BITS"
+    ],
+    "temp_preflight_c": 63.35,
+    "temp_peak_c": 71.05,
+    "cpu0_frequency_khz_range": [
+      1500000,
+      2400000
+    ]
+  },
+  "04-live-15fps-t2": {
+    "mode": "live",
+    "requested_fps": 15,
+    "seconds": 20.0,
+    "publisher": {
+      "published": 285,
+      "seconds": 19.003012471,
+      "input_fps": 14.99762211043807,
+      "count_basis": "camera diagnostic counter delta, bounded by diagnostic callback times",
+      "sub_received_in_diagnostics_span": 236,
+      "published_minus_sub_received_estimate": 49,
+      "capture_drop_counter_delta": 0,
+      "capture_errors": 0,
+      "reconnect_attempts": 0,
+      "publish_call_ms": null,
+      "source_diagnostic_seconds": 19.001114228,
+      "input_fps_source_diagnostic_clock": 14.999120397898805,
+      "diagnostic_callback_age_ms": {
+        "p50": 43.711980499999996,
+        "p95": 62.32214385000001
+      }
+    },
+    "subscriber_callback_fps": 12.4,
+    "processed_fps": 11.45,
+    "processed_in_window": 229,
+    "received_in_window": 248,
+    "received_cohort_processed": 228,
+    "received_cohort_replaced": 19,
+    "received_cohort_completed_after_window": 1,
+    "received_cohort_unresolved_at_window_end": 1,
+    "processed_from_before_window": 1,
+    "replacement_of_pre_window_frame": 0,
+    "detector_cpu_pct_one_core": 182.06206035746052,
+    "detector_peak_rss_kib": 128392,
+    "source_identity": {
+      "received_headers": 285,
+      "matching_processed_headers": 264,
+      "frame_id": "camera_optical_frame"
+    },
+    "detection_count": 0,
+    "processes": [
+      {
+        "role": "detector",
+        "name": "python",
+        "peak_rss_kib": 129020,
+        "cpu_pct_one_core": 182.02457442347756
+      },
+      {
+        "role": "publisher",
+        "name": "camera_node",
+        "peak_rss_kib": 81868,
+        "cpu_pct_one_core": 29.16388243163536
+      },
+      {
+        "role": "capture",
+        "name": "rpicam-vid",
+        "peak_rss_kib": 32364,
+        "cpu_pct_one_core": 17.278601577646977
+      }
+    ],
+    "timing_ms": {
+      "preprocess_ms": {
+        "p50": 5.045534,
+        "p95": 7.6717471999999995
+      },
+      "inference_ms": {
+        "p50": 74.500131,
+        "p95": 79.605723
+      },
+      "postprocess_ms": {
+        "p50": 2.981152,
+        "p95": 5.235730999999999
+      },
+      "pipeline_ms": {
+        "p50": 83.146554,
+        "p95": 88.7065848
+      },
+      "frame_age_ms": {
+        "p50": 126.736267,
+        "p95": 169.61894560000002
+      },
+      "receipt_to_done_ms": {
+        "p50": 84.168992,
+        "p95": 90.7617036
+      },
+      "callback_body_ms": {
+        "p50": 0.017306000000000002,
+        "p95": 0.04184504999999996
+      },
+      "visualization_ms": null,
+      "detection_publish_ms": null
+    },
+    "watchdog_samples": 474,
+    "throttle_decisions": [
+      "ALLOW_NO_REPORTED_BITS"
+    ],
+    "temp_preflight_c": 61.7,
+    "temp_peak_c": 71.6,
+    "cpu0_frequency_khz_range": [
+      1500000,
+      2400000
+    ]
+  },
+  "05-replay-15fps-t2": {
+    "mode": "replay",
+    "requested_fps": 15,
+    "seconds": 20.0,
+    "publisher": {
+      "published": 300,
+      "seconds": 20.0,
+      "input_fps": 15.0,
+      "publish_call_ms": {
+        "p50": 4.003243,
+        "p95": 7.204280850000002
+      },
+      "published_cohort_without_observed_callback": 25,
+      "missed_pacing_slots": 0
+    },
+    "subscriber_callback_fps": 13.75,
+    "processed_fps": 12.95,
+    "processed_in_window": 259,
+    "received_in_window": 275,
+    "received_cohort_processed": 257,
+    "received_cohort_replaced": 17,
+    "received_cohort_completed_after_window": 1,
+    "received_cohort_unresolved_at_window_end": 1,
+    "processed_from_before_window": 2,
+    "replacement_of_pre_window_frame": 0,
+    "detector_cpu_pct_one_core": 183.98639230162087,
+    "detector_peak_rss_kib": 127988,
+    "source_identity": {
+      "received_headers": 316,
+      "matching_processed_headers": 299,
+      "frame_id": "camera_optical_frame"
+    },
+    "detection_count": 272,
+    "processes": [
+      {
+        "role": "detector",
+        "name": "python",
+        "peak_rss_kib": 128560,
+        "cpu_pct_one_core": 184.00068104120186
+      },
+      {
+        "role": "publisher",
+        "name": "python",
+        "peak_rss_kib": 113616,
+        "cpu_pct_one_core": 6.685491122429785
+      }
+    ],
+    "timing_ms": {
+      "preprocess_ms": {
+        "p50": 4.917893,
+        "p95": 6.6740998000000005
+      },
+      "inference_ms": {
+        "p50": 66.633364,
+        "p95": 69.9570753
+      },
+      "postprocess_ms": {
+        "p50": 2.954109,
+        "p95": 3.2546422
+      },
+      "pipeline_ms": {
+        "p50": 74.572899,
+        "p95": 78.0624622
+      },
+      "frame_age_ms": {
+        "p50": 104.666008,
+        "p95": 140.2068301
+      },
+      "receipt_to_done_ms": {
+        "p50": 75.907104,
+        "p95": 79.9519856
+      },
+      "callback_body_ms": {
+        "p50": 0.016038,
+        "p95": 0.029937100000000005
+      },
+      "visualization_ms": null,
+      "detection_publish_ms": null
+    },
+    "watchdog_samples": 523,
+    "throttle_decisions": [
+      "ALLOW_NO_REPORTED_BITS"
+    ],
+    "temp_preflight_c": 62.8,
+    "temp_peak_c": 71.6,
+    "cpu0_frequency_khz_range": [
+      1500000,
+      2400000
+    ]
+  }
+}
