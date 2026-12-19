@@ -1,0 +1,12 @@
+{
+  "laptop": ["closed laptop", "ноутбук", "закрытый ноутбук"],
+  "mug": ["mug", "кружка"],
+  "pot": ["small metal pot with a wooden handle", "pot with a wooden handle", "ковш", "турка"],
+  "spoon": ["spoon", "ложка"],
+  "bottle": ["clear plastic bottle with a white cap", "бутылка"],
+  "remote": ["RC transmitter with two joysticks", "remote control", "пульт", "пульты"],
+  "battery": ["battery pack", "аккумулятор", "батарея"],
+  "backpack": ["black backpack", "рюкзак"],
+  "charger": ["white wall charger with a red cable", "зарядка", "зарядное устройство"],
+  "cup": ["disposable plastic cup", "plastic cup", "стакан", "стаканчик"]
+}

@@ -1,0 +1,26 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Name: SearchDiffusion nti3
+      Topic:
+        Value: /nti3/searchdiffusion/image_annotated
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 1
+      Transport Hint: raw
+      Value: true
+  Enabled: true
+  Global Options:
+    Fixed Frame: d455_color_optical_frame
+    Frame Rate: 30
+  Tools: []
+  Value: true
+Window Geometry:
+  Width: 1100
+  Height: 740

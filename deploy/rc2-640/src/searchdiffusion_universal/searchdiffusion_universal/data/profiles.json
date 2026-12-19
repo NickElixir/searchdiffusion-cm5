@@ -1,0 +1,96 @@
+{
+  "gallery_sha256": "354b0c0085173edfe8105c6b926a7f9919611af8780f86c991a442b4ed9e2a81",
+  "C1": [
+    0,
+    1,
+    8,
+    9,
+    16,
+    17,
+    24,
+    25,
+    49,
+    50,
+    64,
+    68,
+    93,
+    94,
+    99,
+    100,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    120,
+    121,
+    122,
+    123
+  ],
+  "photo_profiles": {
+    "laptop": {
+      "threshold": 0.25,
+      "bank": "C1",
+      "method": "D1"
+    },
+    "mug": {
+      "threshold": 0.18,
+      "bank": "full",
+      "method": "D1"
+    },
+    "pot": {
+      "threshold": 0.1,
+      "bank": "full",
+      "method": "D1"
+    },
+    "spoon": {
+      "threshold": 0.15,
+      "bank": "full",
+      "method": "D1"
+    },
+    "bottle": {
+      "threshold": 0.3,
+      "bank": "full",
+      "method": "D4"
+    },
+    "remote": {
+      "threshold": 0.15,
+      "bank": "C1",
+      "method": "D1"
+    },
+    "battery": {
+      "threshold": 0.18,
+      "bank": "full",
+      "method": "safe"
+    },
+    "backpack": {
+      "threshold": 0.15,
+      "bank": "full",
+      "method": "D1"
+    },
+    "charger": {
+      "threshold": 0.18,
+      "bank": "full",
+      "method": "D4"
+    },
+    "cup": {
+      "threshold": 0.18,
+      "bank": "full",
+      "method": "D1"
+    }
+  },
+  "video_overrides": {
+    "laptop": {
+      "bank": "C1",
+      "method": "D4",
+      "drone_guard": true,
+      "threshold": 0.05,
+      "recovery_floor": 0.025
+    }
+  }
+}

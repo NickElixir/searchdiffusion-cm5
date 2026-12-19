@@ -1,0 +1,7 @@
+*
+!lib/
+!weights/
+!src/
+!entry.sh
+**/__pycache__
+**/*.pyc
