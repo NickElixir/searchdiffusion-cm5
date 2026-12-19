@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "mug": 8,
+    "pot": 8,
+    "spoon": 8,
+    "bottle": 25,
+    "remote": 15,
+    "battery": 29,
+    "backpack": 6,
+    "charger": 5,
+    "laptop": 10,
+    "cup": 6,
+    "tote": 3,
+    "lid": 1
+  },
+  "visual": [
+    124,
+    384
+  ],
+  "text": [
+    10,
+    512
+  ],
+  "sha256": "354b0c0085173edfe8105c6b926a7f9919611af8780f86c991a442b4ed9e2a81",
+  "checkpoints": {
+    "LibreOVDEIMm": "c6b2e03e4253ba81b7c29c8043d5f5ab30f5e561a8b33f9080de9545bd3619fb",
+    "dinov2-small": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
+  }
+}
