@@ -14,7 +14,7 @@ setup(
     zip_safe=False,
     maintainer='SearchDiffusion',
     maintainer_email='dev@example.com',
-    description='ROS 2 multi-instance OV-DEIM-M and DINOv2 RGB perception',
+    description='ROS 2 RC2 multi-instance OV-DEIM-M and DINOv2 RGB perception',
     license='AGPL-3.0-only',
     entry_points={'console_scripts': ['detector = searchdiffusion_universal.node:main']},
 )

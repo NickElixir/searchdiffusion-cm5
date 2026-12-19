@@ -11,6 +11,7 @@ from sensor_msgs.msg import Image
 from std_msgs.msg import String
 from vision_msgs.msg import Detection2D, Detection2DArray, ObjectHypothesisWithPose
 
+from . import __version__
 from .pipeline import Pipeline
 
 
@@ -64,7 +65,8 @@ class Detector(Node):
         confidence = param('confidence', -1.)
         self.pipeline = Pipeline(
             param('weights', os.environ.get('SD_WEIGHTS', '/opt/searchdiffusion/weights')),
-            param('device', 'cuda'), drone_guard=param('drone_guard', False),
+            param('device', 'cuda'), input_mode=param('input_mode', 'video'),
+            drone_guard=param('drone_guard', True),
             margin=param('margin', .05), similarity=param('similarity', .35),
             confidence=None if confidence == -1. else confidence)
         self.last_header = None
@@ -73,7 +75,7 @@ class Detector(Node):
         self.create_subscription(String, 'target', self.on_target, 1)
         self.create_subscription(Image, 'image_raw', self.on_image, QoSProfile(
             depth=1, reliability=ReliabilityPolicy.BEST_EFFORT))
-        self.get_logger().info('Ready. Waiting for a target.')
+        self.get_logger().info(f'Ready. SearchDiffusion {__version__} waiting for a target.')
 
     def on_target(self, msg):
         previous = self.pipeline.target
@@ -83,7 +85,13 @@ class Detector(Node):
             self.get_logger().warning(str(exc))
         if previous != self.pipeline.target and self.last_header is not None:
             self.detections.publish(Detection2DArray(header=self.last_header))
-        self.get_logger().info(f'Target = {self.pipeline.target or "stopped"}')
+        p = self.pipeline.profile
+        if p is None:
+            self.get_logger().info('Target stopped')
+        else:
+            self.get_logger().info(
+                f'Target {self.pipeline.target}, {self.pipeline.input_mode}, {p.bank}/{p.method}, '
+                f'confidence {self.pipeline.threshold()}, size guard {p.drone_guard}')
 
     def on_image(self, image):
         if not self.pipeline.target:

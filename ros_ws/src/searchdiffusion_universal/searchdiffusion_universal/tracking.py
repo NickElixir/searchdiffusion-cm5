@@ -24,6 +24,7 @@ class Track:
     hits: int = 0
     weak: int = 0
     missed: int = 0
+    measurement: Candidate | None = None
 
 
 def iou(a, b):
@@ -131,6 +132,7 @@ class Tracker:
                 half = (np.array(c.box[2:])-c.box[:2])*.5
                 smooth = np.clip(smooth, half, np.array(gray.shape[::-1])-half)
                 track.box, track.center, track.stamp, track.missed = c.box, smooth, stamp, 0
+                track.measurement = c
                 taken.add(c.box)
                 if publish:
                     box = tuple(map(float, np.r_[smooth-half, smooth+half]))

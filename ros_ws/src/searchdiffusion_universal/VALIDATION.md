@@ -1,42 +1,44 @@
-# Universal perception 0.2.0 RC1 verification
+# Universal perception 0.2.0 RC2 verification
 
-## Mac photo development set
+## Still images
 
-The table uses stored OV-DEIM-M proposals, the new DINO gallery and the per-label defaults on all 44 photos per query. All references from the photo being evaluated are excluded. Values count individual boxes matched at IoU ≥0.5 and extra boxes, including duplicates or objects missing from the annotations. Several photos contain more than one object. No temporal filter is used on this table. Defaults were selected using this set, so this is a calibration result.
+MacBook, PyTorch MPS, OV-DEIM-M and DINOv2 Small. Fresh inference on all 440 target/image pairs, excluding gallery references from the query photo. The 44 images guided profile selection. These numbers measure development set performance. One match per annotation at IoU ≥0.5. Unmatched outputs count as extras, including duplicate boxes.
 
-| Target | Threshold | Matched / annotated | Extra boxes |
+| Target | RC2 matched / labeled | RC1 extras | RC2 extras |
 |---|---:|---:|---:|
-| laptop | .25 | 9 / 10 | 1 |
-| mug | .18 | 8 / 8 | 0 |
-| pot | .10 | 7 / 8 | 0 |
-| spoon | .15 | 2 / 8 | 1 |
-| bottle | .30 | 20 / 25 | 6 |
-| remote | .15 | 13 / 15 | 6 |
-| battery | .18 | 23 / 29 | 14 |
-| backpack | .15 | 6 / 6 | 0 |
-| charger | .18 | 3 / 5 | 2 |
-| cup | .18 | 6 / 6 | 1 |
+| laptop | 9 / 10 | 1 | 1 |
+| mug | 8 / 8 | 0 | 0 |
+| pot | 7 / 8 | 0 | 0 |
+| spoon | 2 / 8 | 1 | 1 |
+| bottle | 20 / 25 | 6 | 2 |
+| remote | 13 / 15 | 6 | 5 |
+| battery | 23 / 29 | 14 | 13 |
+| backpack | 6 / 6 | 0 | 0 |
+| charger | 3 / 5 | 2 | 0 |
+| cup | 6 / 6 | 1 | 1 |
+| Total | 97 / 120 | 31 | 23 |
 
-## End-to-end model smoke check on Mac MPS
+RC1 counts come from its recorded evaluation with stored detector proposals. RC2 matched the same number per class. Its 23 extras occurred on 12 distinct images across all queries. Batteries still account for 13 extra boxes. Spoon recall is low. Only the laptop has drone recordings.
 
-Ran both checkpoints with cached OV embeddings verified against fresh text encoding. Switched all ten classes by alias, excluded the current photo from the DINO gallery and submitted the same measurements twice to exercise initial confirmation. These results cover a single selected photo per query and cannot evaluate video stability.
+## Drone RGB recordings
 
-| Target | Photo | Matched / annotated | Extra | Scores in track order |
-|---|---:|---:|---:|---|
-| laptop | 32 | 1 / 1 | 0 | .440 |
-| mug | 5 | 1 / 1 | 0 | .226 |
-| pot | 5 | 1 / 1 | 0 | .224 |
-| spoon | 5 | 0 / 1 | 0 | — |
-| bottle | 5 | 1 / 1 | 0 | .660 |
-| remote | 13 | 3 / 3 | 1 | .319, .294, .262, .187 |
-| battery | 18 | 5 / 5 | 0 | .471, .389, .279, .255, .247 |
-| backpack | 23 | 1 / 1 | 0 | .372 |
-| charger | 27 | 1 / 1 | 2 | .461, .262, .217 |
-| cup | 38 | 2 / 2 | 0 | .574, .518 |
+The RC2 replay checked image hashes and timestamps, then reused the saved OV-DEIM-M candidates and DINO features. It recomputed C1 similarities, tracking, recovery and D4 for all 1,371 frames. IDs, boxes and scores matched the experimental C1 + D4 output on every frame. Video numbers are frame counts. The earlier RC1 runs used the same recordings and reviewed annotations.
 
-## Release checks
+| Pipeline | Inside / 57 | On top / 251 | Frames with extras | Extras on absent frames / 1,063 |
+|---|---:|---:|---:|---:|
+| RC1 defaults | 7 | 133 | 24 | 1 |
+| RC1 with drone guard | 33 | 188 | 30 | 0 |
+| RC2 defaults | 33 | 215 | 17 | 0 |
 
-- Passed seven offline tests covering the gallery, target switching, duplicate suppression, multiple independent IDs, recovery limits, time discontinuities, optional geometry gate and stop.
-- Passed offline CDR serialization using rosbags with Humble and vision_msgs 4.1.1 definitions. Verified header, identities, box centers, empty array, RGB stride and annotated output.
-- Built a Python wheel and loaded its packaged gallery. No ROS runtime was available on the Mac. Native rclpy serialization test was skipped.
-- Pending before stable release: colcon build in the Jetson environment, CUDA check, real DDS exchange, label switches under load, independent validation on drone footage, adjacent-tote false positives, end-to-end FPS, memory and latency.
+All 17 RC2 errors were overlapping boxes below the localization criterion on visible laptops. Across eight previously identified neighboring-box failures, RC2 returned five correct detections and three misses. No neighboring box was returned on those eight frames.
+
+An additional fresh MPS check ran both networks on three independent 40-frame segments. Zero-based starts were 171 inside, 48 on top and 180 empty. With fresh history per segment, RC2 found 33 of 51 visible laptops and produced two mislocalized boxes. This subset overlaps the replay.
+
+## Build and message checks
+
+- Local macOS arm64 colcon build of the ament_python package. Verified the installed detector entry point, profiles and gallery.
+- 13 offline tests passed. One native ROS message test requires rclpy and vision_msgs and was skipped.
+- Offline Humble CDR round trip via rosbags and vision_msgs 4.1.1 definitions passed for RGB padding, annotated BGR, multiple detections, centers, headers and empty output.
+- Verified all ten text embeddings against the encoder, target switching and stop with local model weights.
+
+Live ROS 2 transport, Jetson CUDA compatibility, memory use and FPS remain unverified. No automatic startup or drone configuration changes.

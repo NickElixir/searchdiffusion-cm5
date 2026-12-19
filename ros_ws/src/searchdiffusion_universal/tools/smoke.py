@@ -16,7 +16,7 @@ def main():
     parser.add_argument('--device', default='cpu')
     args = parser.parse_args()
     torch.set_num_threads(4)
-    pipe = Pipeline(args.weights, args.device)
+    pipe = Pipeline(args.weights, args.device, drone_guard=False)
     annotations = json.loads((args.dataset / 'results/photo-transfer-pilot/annotations-objects-44.json').read_text())
     frames = {str(r['id']): r['file'] for r in json.loads((args.dataset / 'dataset/annotations-44.json').read_text())}
     for key, names in LABELS.items():

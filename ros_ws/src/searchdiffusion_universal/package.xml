@@ -2,7 +2,7 @@
 <package format="3">
   <name>searchdiffusion_universal</name>
   <version>0.2.0</version>
-  <description>Multi-instance OV-DEIM-M and DINOv2 RGB perception.</description>
+  <description>RC2 multi-instance OV-DEIM-M and DINOv2 RGB perception with target profiles.</description>
   <maintainer email="dev@example.com">SearchDiffusion</maintainer>
   <license>AGPL-3.0-only</license>
   <buildtool_depend>ament_python</buildtool_depend>
