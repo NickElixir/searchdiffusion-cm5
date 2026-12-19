@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.DS_Store
+build/
+install/
+log/
+*.egg-info/
+.venv/
+weights/
+*.safetensors
+*.pt
+*.engine
+*.onnx
+*.jpg
+*.png
+*.db3
+*.mcap
